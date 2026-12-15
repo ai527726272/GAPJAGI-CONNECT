@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 
+
 const menus = [
   {
     number: "01",
@@ -14,21 +15,22 @@ const menus = [
     number: "02",
     title: "Belajar Korea",
     description: "Materi bahasa Korea untuk pemula.",
-    href: "#belajar"
+    href: "/belajar-korea"
   },
   {
     number: "03",
     title: "Informasi CPMI",
     description: "Panduan dan informasi calon pekerja migran.",
-    href: "#cpmi"
+    href: "/informasi-cpmi"
   },
   {
     number: "04",
     title: "Berita Korea",
     description: "Informasi dan perkembangan terbaru Korea.",
-    href: "#berita"
+    href: "/berita-korea"
   }
 ];
+
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -131,7 +133,7 @@ export default function Home() {
             <a
   key={menu.number}
   href={menu.href}
-  id={menu.href.replace("#", "")}
+
               className="group border border-[#e5dfd0] bg-white p-7 transition hover:-translate-y-1 hover:border-[#c5a45b]">
               <span className="text-sm text-[#bd9b50]">
                 {menu.number}
