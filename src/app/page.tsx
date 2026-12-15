@@ -8,7 +8,7 @@ const menus = [
     number: "01",
     title: "EPS-TOPIK",
     description: "Informasi ujian dan persiapan seleksi Korea.",
-    href: "#eps"
+    href: "/eps-topik"
   },
   {
     number: "02",
