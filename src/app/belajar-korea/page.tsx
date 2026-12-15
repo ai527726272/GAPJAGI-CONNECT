@@ -188,18 +188,36 @@ const speakLetter = (letter: string) => {
         </div>
 
         <div id="kosakata" className="mt-16 rounded-2xl bg-[#e9e5d9] p-7">
-          <h2 className="text-2xl font-bold">Kosakata Korea</h2>
-          <p className="mt-3 text-gray-700">
-            Materi kosakata Korea–Indonesia akan dikembangkan pada tahap berikutnya.
-          </p>
-        </div>
+  <h2 className="text-2xl font-bold">Kosakata Korea</h2>
+  <p className="mt-3 text-gray-700">
+    Pelajari kosakata Korea beserta artinya.
+  </p>
 
-        <div id="textbook" className="mt-6 rounded-2xl bg-white p-7 shadow-sm">
-          <h2 className="text-2xl font-bold">Textbook Korea</h2>
-          <p className="mt-3 text-gray-600">
-            Materi textbook dan latihan EPS-TOPIK akan segera dikembangkan.
-          </p>
-        </div>
+  <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+    {vocabulary.map((item, index) => (
+      <div key={index} className="rounded-xl bg-white p-5 shadow-sm">
+        <p className="text-sm font-semibold text-yellow-700">
+          {item.category}
+        </p>
+
+        <h3 className="mt-3 text-2xl font-bold">
+          {item.korean}
+        </h3>
+
+        <p className="mt-2 text-gray-600">
+          {item.meaning}
+        </p>
+
+        <button
+          onClick={() => speakLetter(item.korean)}
+          className="mt-4 rounded-full bg-[#17243a] px-5 py-2 text-sm font-semibold text-white"
+        >
+          🔊 Dengarkan
+        </button>
+      </div>
+    ))}
+  </div>
+</div>
       </section>
 
       <footer className="bg-[#17243a] px-6 py-7 text-center text-sm text-gray-300">
