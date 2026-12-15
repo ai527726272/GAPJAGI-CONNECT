@@ -38,7 +38,20 @@ export default function BelajarKoreaPage() {
   const [category, setCategory] = useState("vowels");
 
   const letters = category === "vowels" ? vowels : consonants;
+const speakLetter = (letter: string) => {
+  if (!("speechSynthesis" in window)) {
+    alert("Browser tidak mendukung fitur suara.");
+    return;
+  }
 
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(letter);
+  utterance.lang = "ko-KR";
+  utterance.rate = 0.8;
+
+  window.speechSynthesis.speak(utterance);
+};
   return (
     <main className="min-h-screen bg-[#f7f5ef] text-[#17243a]">
       <header className="border-b border-gray-200 bg-white">
