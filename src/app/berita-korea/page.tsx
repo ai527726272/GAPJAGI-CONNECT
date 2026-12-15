@@ -84,7 +84,7 @@ export default function BeritaKoreaPage() {
 
           <div className="mt-7 flex flex-wrap gap-4">
             <a
-              href="https://bp2mi.go.id/"
+              href="https://kp2mi.go.id/"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full bg-[#17243a] px-6 py-3 text-sm font-semibold text-white hover:bg-[#263b5b]"
