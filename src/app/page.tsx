@@ -128,7 +128,10 @@ export default function Home() {
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {menus.map((menu) => (
-            <a key={menu.number} href={menu.href}
+            <a
+  key={menu.number}
+  href={menu.href}
+  id={menu.href.replace("#", "")}
               className="group border border-[#e5dfd0] bg-white p-7 transition hover:-translate-y-1 hover:border-[#c5a45b]">
               <span className="text-sm text-[#bd9b50]">
                 {menu.number}
