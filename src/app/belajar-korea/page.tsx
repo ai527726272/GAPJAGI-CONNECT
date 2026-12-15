@@ -31,6 +31,19 @@ const consonants = [
   { letter: "ㅌ", sound: "t", name: "Tieut" },
   { letter: "ㅍ", sound: "p", name: "Pieup" },
   { letter: "ㅎ", sound: "h", name: "Hieut" }
+];const vocabulary = [
+  { korean: "안녕하세요", meaning: "Halo", category: "Salam" },
+  { korean: "감사합니다", meaning: "Terima kasih", category: "Salam" },
+  { korean: "안녕히 가세요", meaning: "Selamat jalan", category: "Salam" },
+  { korean: "네", meaning: "Ya", category: "Dasar" },
+  { korean: "아니요", meaning: "Tidak", category: "Dasar" },
+  { korean: "하나", meaning: "Satu", category: "Angka" },
+  { korean: "둘", meaning: "Dua", category: "Angka" },
+  { korean: "셋", meaning: "Tiga", category: "Angka" },
+  { korean: "물", meaning: "Air", category: "Makanan" },
+  { korean: "밥", meaning: "Nasi", category: "Makanan" },
+  { korean: "회사", meaning: "Perusahaan", category: "Pekerjaan" },
+  { korean: "일하다", meaning: "Bekerja", category: "Pekerjaan" }
 ];
 
 export default function BelajarKoreaPage() {
