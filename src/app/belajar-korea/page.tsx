@@ -45,6 +45,38 @@ const consonants = [
   { korean: "회사", meaning: "Perusahaan", category: "Pekerjaan" },
   { korean: "일하다", meaning: "Bekerja", category: "Pekerjaan" }
 ];
+const lessons = [
+  {
+    number: 1,
+    title: "Salam dan Perkenalan",
+    subtitle: "안녕하세요?",
+    description: "Belajar salam dan memperkenalkan diri."
+  },
+  {
+    number: 2,
+    title: "Sekolah dan Kehidupan",
+    subtitle: "학교와 생활",
+    description: "Mengenal lingkungan dan kegiatan sehari-hari."
+  },
+  {
+    number: 3,
+    title: "Keluarga",
+    subtitle: "가족",
+    description: "Belajar kosakata tentang keluarga."
+  },
+  {
+    number: 4,
+    title: "Tempat dan Arah",
+    subtitle: "장소와 방향",
+    description: "Mengenal tempat dan petunjuk arah."
+  },
+  {
+    number: 5,
+    title: "Kehidupan Kerja",
+    subtitle: "직장 생활",
+    description: "Mempelajari kosakata dunia kerja."
+  }
+];
 
 export default function BelajarKoreaPage() {
   const [selected, setSelected] = useState(vowels[0]);
