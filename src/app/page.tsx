@@ -1,4 +1,8 @@
 
+"use client";
+
+import { useState } from "react";
+
 const menus = [
   {
     number: "01",
@@ -27,33 +31,55 @@ const menus = [
 ];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <main className="min-h-screen bg-[#f7f5ef] text-[#17243a]">
 
-      <header className="border-b border-[#e5dfd0] bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <div>
-            <h1 className="text-xl font-bold tracking-wider">
-              GAPJAGI<span className="text-[#bd9b50]">.</span>
-            </h1>
-            <p className="text-[10px] tracking-[3px] text-gray-500">
-              CONNECT
-            </p>
-          </div>
+      
+<header className="sticky top-0 z-50 border-b border-gray-200 bg-white">
+  <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+    <div>
+      <h1 className="text-xl font-bold tracking-wide text-[#17243a]">
+        GAPJAGI<span className="text-[#d4b76d]">.</span>
+      </h1>
+      <p className="text-[10px] tracking-[3px] text-gray-500">
+        CONNECT
+      </p>
+    </div>
 
-          <nav className="hidden gap-7 text-sm font-medium md:flex">
-            <a href="#beranda">Beranda</a>
-            <a href="#layanan">Layanan</a>
-            <a href="#berita">Berita</a>
-            <a href="#tentang">Tentang</a>
-          </nav>
+    <nav className="hidden gap-7 text-sm font-medium text-[#17243a] md:flex">
+      {menus.map((item) => (
+        <a key={item.number} href={item.href} className="hover:text-[#c5a455]">
+          {item.title}
+        </a>
+      ))}
+    </nav>
 
-          <a href="#layanan"
-            className="rounded-full bg-[#17243a] px-5 py-3 text-xs text-white">
-            Jelajahi
-          </a>
-        </div>
-      </header>
+    <button
+      onClick={() => setMenuOpen(!menuOpen)}
+      className="rounded-full bg-[#17243a] px-6 py-3 text-sm font-semibold text-white md:hidden"
+      aria-label="Buka menu navigasi"
+    >
+      {menuOpen ? "Tutup ✕" : "Menu ☰"}
+    </button>
+  </div>
+
+  {menuOpen && (
+    <nav className="border-t border-gray-200 bg-white px-6 py-5 md:hidden">
+      {menus.map((item) => (
+        <a
+          key={item.number}
+          href={item.href}
+          onClick={() => setMenuOpen(false)}
+          className="block border-b border-gray-100 py-4 font-medium text-[#17243a]"
+        >
+          {item.title}
+        </a>
+      ))}
+    </nav>
+  )}
+</header>
+
 
       <section id="beranda"
         className="relative overflow-hidden bg-[#17243a] px-6 py-24 text-white md:py-36">
