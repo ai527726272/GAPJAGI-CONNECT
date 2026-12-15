@@ -1,31 +1,43 @@
 
+"use client";
+
+import { useState } from "react";
+
+const vowels = [
+  { letter: "ㅏ", sound: "a", name: "A" },
+  { letter: "ㅑ", sound: "ya", name: "Ya" },
+  { letter: "ㅓ", sound: "eo", name: "Eo" },
+  { letter: "ㅕ", sound: "yeo", name: "Yeo" },
+  { letter: "ㅗ", sound: "o", name: "O" },
+  { letter: "ㅛ", sound: "yo", name: "Yo" },
+  { letter: "ㅜ", sound: "u", name: "U" },
+  { letter: "ㅠ", sound: "yu", name: "Yu" },
+  { letter: "ㅡ", sound: "eu", name: "Eu" },
+  { letter: "ㅣ", sound: "i", name: "I" }
+];
+
+const consonants = [
+  { letter: "ㄱ", sound: "g/k", name: "Giyeok" },
+  { letter: "ㄴ", sound: "n", name: "Nieun" },
+  { letter: "ㄷ", sound: "d/t", name: "Digeut" },
+  { letter: "ㄹ", sound: "r/l", name: "Rieul" },
+  { letter: "ㅁ", sound: "m", name: "Mieum" },
+  { letter: "ㅂ", sound: "b/p", name: "Bieup" },
+  { letter: "ㅅ", sound: "s", name: "Siot" },
+  { letter: "ㅇ", sound: "ng / diam", name: "Ieung" },
+  { letter: "ㅈ", sound: "j", name: "Jieut" },
+  { letter: "ㅊ", sound: "ch", name: "Chieut" },
+  { letter: "ㅋ", sound: "k", name: "Kieuk" },
+  { letter: "ㅌ", sound: "t", name: "Tieut" },
+  { letter: "ㅍ", sound: "p", name: "Pieup" },
+  { letter: "ㅎ", sound: "h", name: "Hieut" }
+];
+
 export default function BelajarKoreaPage() {
-  const materi = [
-    {
-      nomor: "01",
-      judul: "Huruf Hangul",
-      korea: "한글",
-      deskripsi: "Belajar mengenal huruf vokal dan konsonan dalam bahasa Korea."
-    },
-    {
-      nomor: "02",
-      judul: "Kosakata Sehari-hari",
-      korea: "일상 어휘",
-      deskripsi: "Pelajari kosakata yang sering digunakan dalam kehidupan sehari-hari."
-    },
-    {
-      nomor: "03",
-      judul: "Percakapan Dasar",
-      korea: "기초 회화",
-      deskripsi: "Latihan percakapan sederhana untuk berkomunikasi dalam bahasa Korea."
-    },
-    {
-      nomor: "04",
-      judul: "Tata Bahasa",
-      korea: "문법",
-      deskripsi: "Memahami susunan kalimat dan tata bahasa Korea untuk pemula."
-    }
-  ];
+  const [selected, setSelected] = useState(vowels[0]);
+  const [category, setCategory] = useState("vowels");
+
+  const letters = category === "vowels" ? vowels : consonants;
 
   return (
     <main className="min-h-screen bg-[#f7f5ef] text-[#17243a]">
@@ -34,51 +46,126 @@ export default function BelajarKoreaPage() {
           <h1 className="text-xl font-bold">
             GAPJAGI <span className="text-yellow-600">CONNECT</span>
           </h1>
-          <a href="/" className="rounded-full border border-gray-300 px-4 py-2 text-sm hover:bg-gray-100">
-            Kembali ke Beranda
+          <a href="/" className="rounded-full border border-gray-300 px-4 py-2 text-sm">
+            Beranda
           </a>
         </div>
       </header>
 
-      <section className="bg-[#17243a] px-6 py-20 text-white">
+      <section className="bg-[#17243a] px-6 py-16 text-white">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-yellow-400">
+          <p className="font-semibold uppercase tracking-widest text-yellow-400">
             Korean Learning Center
           </p>
-          <h2 className="max-w-3xl text-4xl font-bold leading-tight md:text-5xl">
-            Belajar Bahasa Korea dari Nol
+          <h2 className="mt-4 text-4xl font-bold md:text-5xl">
+            Belajar Hangul (한글)
           </h2>
-          <p className="mt-6 max-w-2xl leading-7 text-gray-300">
-            Mulai perjalanan belajar bahasa Korea dari mengenal Hangul,
-            memahami kosakata, hingga mampu melakukan percakapan sederhana.
+          <p className="mt-5 max-w-2xl leading-7 text-gray-300">
+            Kenali huruf Korea dari dasar. Pelajari vokal dan konsonan
+            melalui materi interaktif untuk pemula.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
-          Materi Pembelajaran
-        </p>
-        <h2 className="mb-10 mt-2 text-3xl font-bold">
-          Pilih Materi Belajarmu
-        </h2>
+      <section className="mx-auto max-w-6xl px-6 py-12">
+        <h2 className="text-2xl font-bold">Pilih Materi</h2>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {materi.map((item) => (
-            <article key={item.nomor} className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm">
-              <p className="text-sm font-bold text-yellow-600">{item.nomor}</p>
-              <h3 className="mt-4 text-xl font-bold">{item.judul}</h3>
-              <p className="mt-2 text-2xl font-semibold text-[#b28a36]">{item.korea}</p>
-              <p className="mt-3 leading-7 text-gray-600">{item.deskripsi}</p>
-            </article>
-          ))}
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a href="#hangul" className="rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white">
+            Hangul
+          </a>
+          <a href="#kosakata" className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold">
+            Kosakata
+          </a>
+          <a href="#textbook" className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold">
+            Textbook
+          </a>
         </div>
 
-        <div className="mt-12 rounded-2xl bg-[#e9e5d9] p-7">
-          <h3 className="text-xl font-bold">Tips Belajar</h3>
-          <p className="mt-3 leading-7 text-gray-700">
-            Luangkan waktu secara rutin untuk membaca Hangul, menghafal
-            kosakata, dan berlatih membuat kalimat sederhana.
+        <div id="hangul" className="mt-12">
+          <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
+            Materi Dasar
+          </p>
+          <h2 className="mt-2 text-3xl font-bold">Kenali Huruf Hangul</h2>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <button
+              onClick={() => {
+                setCategory("vowels");
+                setSelected(vowels[0]);
+              }}
+              className={`rounded-full px-6 py-3 font-semibold ${
+                category === "vowels"
+                  ? "bg-[#17243a] text-white"
+                  : "border border-gray-300 bg-white"
+              }`}
+            >
+              Huruf Vokal
+            </button>
+
+            <button
+              onClick={() => {
+                setCategory("consonants");
+                setSelected(consonants[0]);
+              }}
+              className={`rounded-full px-6 py-3 font-semibold ${
+                category === "consonants"
+                  ? "bg-[#17243a] text-white"
+                  : "border border-gray-300 bg-white"
+              }`}
+            >
+              Huruf Konsonan
+            </button>
+          </div>
+
+          <div className="mt-7 grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
+            {letters.map((item) => (
+              <button
+                key={item.letter}
+                onClick={() => setSelected(item)}
+                className={`rounded-2xl border p-5 text-center transition ${
+                  selected.letter === item.letter
+                    ? "border-yellow-600 bg-yellow-50"
+                    : "border-gray-200 bg-white hover:border-yellow-500"
+                }`}
+              >
+                <span className="block text-4xl font-bold">
+                  {item.letter}
+                </span>
+                <span className="mt-2 block text-sm text-gray-500">
+                  {item.sound}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-8 rounded-2xl bg-white p-8 text-center shadow-sm">
+            <p className="text-sm font-semibold uppercase tracking-widest text-yellow-700">
+              Huruf yang dipilih
+            </p>
+            <p className="mt-4 text-8xl font-bold text-[#17243a]">
+              {selected.letter}
+            </p>
+            <h3 className="mt-4 text-2xl font-bold">
+              {selected.name}
+            </h3>
+            <p className="mt-2 text-lg text-gray-600">
+              Cara baca: {selected.sound}
+            </p>
+          </div>
+        </div>
+
+        <div id="kosakata" className="mt-16 rounded-2xl bg-[#e9e5d9] p-7">
+          <h2 className="text-2xl font-bold">Kosakata Korea</h2>
+          <p className="mt-3 text-gray-700">
+            Materi kosakata Korea–Indonesia akan dikembangkan pada tahap berikutnya.
+          </p>
+        </div>
+
+        <div id="textbook" className="mt-6 rounded-2xl bg-white p-7 shadow-sm">
+          <h2 className="text-2xl font-bold">Textbook Korea</h2>
+          <p className="mt-3 text-gray-600">
+            Materi textbook dan latihan EPS-TOPIK akan segera dikembangkan.
           </p>
         </div>
       </section>
@@ -89,3 +176,4 @@ export default function BelajarKoreaPage() {
     </main>
   );
 }
+
