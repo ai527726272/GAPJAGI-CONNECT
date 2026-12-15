@@ -164,6 +164,20 @@ const speakLetter = (letter: string) => {
             </h3>
             <p className="mt-2 text-lg text-gray-600">
               Cara baca: {selected.sound}
+              const speakLetter = (letter: string) => {
+  if (!("speechSynthesis" in window)) {
+    alert("Browser tidak mendukung fitur suara.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(letter);
+  utterance.lang = "ko-KR";
+  utterance.rate = 0.8;
+
+  window.speechSynthesis.speak(utterance);
+};
             </p>
           </div>
         </div>
