@@ -1,5 +1,7 @@
+
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "./src/app/src/app/globals.css";
 
 export const metadata: Metadata = {
   title: "GAPJAGI CONNECT",
@@ -17,3 +19,4 @@ export default function RootLayout({
     </html>
   );
 }
+
