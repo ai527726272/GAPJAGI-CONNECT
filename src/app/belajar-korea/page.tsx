@@ -31,7 +31,9 @@ const consonants = [
   { letter: "ㅌ", sound: "t", name: "Tieut" },
   { letter: "ㅍ", sound: "p", name: "Pieup" },
   { letter: "ㅎ", sound: "h", name: "Hieut" }
-];const vocabulary = [
+];
+
+const vocabulary = [
   { korean: "안녕하세요", meaning: "Halo", category: "Salam" },
   { korean: "감사합니다", meaning: "Terima kasih", category: "Salam" },
   { korean: "안녕히 가세요", meaning: "Selamat jalan", category: "Salam" },
@@ -45,60 +47,59 @@ const consonants = [
   { korean: "회사", meaning: "Perusahaan", category: "Pekerjaan" },
   { korean: "일하다", meaning: "Bekerja", category: "Pekerjaan" }
 ];
-const lessons = [
+
+const materials = [
   {
-    number: 1,
-    title: "Salam dan Perkenalan",
-    subtitle: "안녕하세요?",
-    description: "Belajar salam dan memperkenalkan diri."
+    title: "Rangkuman Budaya Korea",
+    subtitle: "Ringkasan materi kebudayaan Korea.",
+    fileId: "1SsnZMD2h18rv0WMlTv-6Qz9SsNajAfOU",
+    type: "PDF",
+    category: "Budaya Korea"
   },
   {
-    number: 2,
-    title: "Sekolah dan Kehidupan",
-    subtitle: "학교와 생활",
-    description: "Mengenal lingkungan dan kegiatan sehari-hari."
+    title: "Kosakata Gambar TB 2024",
+    subtitle: "Materi kosakata bahasa Korea bergambar.",
+    fileId: "1ZlBI9BVwX9GldpXfeaFK_3j-esq5ZyU6",
+    type: "PDF",
+    category: "Kosakata"
   },
   {
-    number: 3,
-    title: "Keluarga",
-    subtitle: "가족",
-    description: "Belajar kosakata tentang keluarga."
+    title: "한국 문화 100선",
+    subtitle: "100 pilihan materi budaya Korea untuk pelajar asing.",
+    fileId: "1cFbsp_bMKyWv4MsEsemA4IMqw-wK2gsI",
+    type: "PDF",
+    category: "Budaya Korea"
   },
   {
-    number: 4,
-    title: "Tempat dan Arah",
-    subtitle: "장소와 방향",
-    description: "Mengenal tempat dan petunjuk arah."
-  },
-  {
-    number: 5,
-    title: "Kehidupan Kerja",
-    subtitle: "직장 생활",
-    description: "Mempelajari kosakata dunia kerja."
+    title: "정월대보름",
+    subtitle: "Materi tentang perayaan Jeongwol Daeboreum.",
+    fileId: "1MnHizzGcbrfuhmsNxLlfRImeVGR-IBLu",
+    type: "PDF",
+    category: "Tradisi Korea"
   }
 ];
 
 export default function BelajarKoreaPage() {
   const [selected, setSelected] = useState(vowels[0]);
-  const [selectedLesson, setSelectedLesson] = useState<number | null>(null);
-const [currentPage, setCurrentPage] = useState(0);
   const [category, setCategory] = useState("vowels");
 
   const letters = category === "vowels" ? vowels : consonants;
-const speakLetter = (letter: string) => {
-  if (!("speechSynthesis" in window)) {
-    alert("Browser tidak mendukung fitur suara.");
-    return;
-  }
 
-  window.speechSynthesis.cancel();
+  const speakLetter = (letter: string) => {
+    if (!("speechSynthesis" in window)) {
+      alert("Browser tidak mendukung fitur suara.");
+      return;
+    }
 
-  const utterance = new SpeechSynthesisUtterance(letter);
-  utterance.lang = "ko-KR";
-  utterance.rate = 0.8;
+    window.speechSynthesis.cancel();
 
-  window.speechSynthesis.speak(utterance);
-};
+    const utterance = new SpeechSynthesisUtterance(letter);
+    utterance.lang = "ko-KR";
+    utterance.rate = 0.8;
+
+    window.speechSynthesis.speak(utterance);
+  };
+
   return (
     <main className="min-h-screen bg-[#f7f5ef] text-[#17243a]">
       <header className="border-b border-gray-200 bg-white">
@@ -106,7 +107,10 @@ const speakLetter = (letter: string) => {
           <h1 className="text-xl font-bold">
             GAPJAGI <span className="text-yellow-600">CONNECT</span>
           </h1>
-          <a href="/" className="rounded-full border border-gray-300 px-4 py-2 text-sm">
+          <a
+            href="/"
+            className="rounded-full border border-gray-300 px-4 py-2 text-sm"
+          >
             Beranda
           </a>
         </div>
@@ -131,14 +135,23 @@ const speakLetter = (letter: string) => {
         <h2 className="text-2xl font-bold">Pilih Materi</h2>
 
         <div className="mt-5 flex flex-wrap gap-3">
-          <a href="#hangul" className="rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white">
+          <a
+            href="#hangul"
+            className="rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white"
+          >
             Hangul
           </a>
-          <a href="#kosakata" className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold">
+          <a
+            href="#kosakata"
+            className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold"
+          >
             Kosakata
           </a>
-          <a href="#textbook" className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold">
-            Textbook
+          <a
+            href="#textbook"
+            className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold"
+          >
+            Pusat Materi
           </a>
         </div>
 
@@ -206,128 +219,115 @@ const speakLetter = (letter: string) => {
             <p className="mt-4 text-8xl font-bold text-[#17243a]">
               {selected.letter}
             </p>
-            <h3 className="mt-4 text-2xl font-bold">
-              {selected.name}
-            </h3>
+            <h3 className="mt-4 text-2xl font-bold">{selected.name}</h3>
             <p className="mt-2 text-lg text-gray-600">
               Cara baca: {selected.sound}
-              <button
-  onClick={() => speakLetter(selected.letter)}
-  className="mt-6 rounded-full bg-[#17243a] px-7 py-3 font-semibold text-white"
->
-  🔊 Dengarkan Suara
-</button>
             </p>
+            <button
+              onClick={() => speakLetter(selected.letter)}
+              className="mt-6 rounded-full bg-[#17243a] px-7 py-3 font-semibold text-white"
+            >
+              🔊 Dengarkan Suara
+            </button>
           </div>
         </div>
 
         <div id="kosakata" className="mt-16 rounded-2xl bg-[#e9e5d9] p-7">
-  <h2 className="text-2xl font-bold">Kosakata Korea</h2>
-  <p className="mt-3 text-gray-700">
-    Pelajari kosakata Korea beserta artinya.
-  </p>
+          <h2 className="text-2xl font-bold">Kosakata Korea</h2>
+          <p className="mt-3 text-gray-700">
+            Pelajari kosakata Korea beserta artinya.
+          </p>
 
-  <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-    {vocabulary.map((item, index) => (
-      <div key={index} className="rounded-xl bg-white p-5 shadow-sm">
-        <p className="text-sm font-semibold text-yellow-700">
-          {item.category}
-        </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+            {vocabulary.map((item, index) => (
+              <div key={index} className="rounded-xl bg-white p-5 shadow-sm">
+                <p className="text-sm font-semibold text-yellow-700">
+                  {item.category}
+                </p>
+                <h3 className="mt-3 text-2xl font-bold">{item.korean}</h3>
+                <p className="mt-2 text-gray-600">{item.meaning}</p>
+                <button
+                  onClick={() => speakLetter(item.korean)}
+                  className="mt-4 rounded-full bg-[#17243a] px-5 py-2 text-sm font-semibold text-white"
+                >
+                  🔊 Dengarkan
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
 
-        <h3 className="mt-3 text-2xl font-bold">
-          {item.korean}
-        </h3>
+        <div id="textbook" className="mt-16 rounded-2xl bg-white p-7 shadow-sm">
+          <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
+            EPS-TOPIK Learning Center
+          </p>
 
-        <p className="mt-2 text-gray-600">
-          {item.meaning}
-        </p>
+          <h2 className="mt-2 text-2xl font-bold text-[#17243a]">
+            Pusat Materi & Unduhan
+          </h2>
 
-        <button
-          onClick={() => speakLetter(item.korean)}
-          className="mt-4 rounded-full bg-[#17243a] px-5 py-2 text-sm font-semibold text-white"
-        >
-          🔊 Dengarkan
-        </button>
-      </div>
-    ))}
-  </div>
-</div>
+          <p className="mt-3 leading-7 text-gray-600">
+            Kumpulan materi pembelajaran bahasa dan budaya Korea.
+            Pilih materi untuk membuka atau mengunduh dokumen PDF.
+          </p>
+
+          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+            {materials.map((item) => (
+              <div
+                key={item.fileId}
+                className="rounded-2xl border border-gray-200 bg-[#f7f5ef] p-6 transition hover:border-yellow-600"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-yellow-800">
+                      {item.category}
+                    </span>
+                    <h3 className="mt-4 text-xl font-bold text-[#17243a]">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <span className="rounded-lg bg-[#17243a] px-3 py-2 text-xs font-bold text-white">
+                    {item.type}
+                  </span>
+                </div>
+
+                <p className="mt-3 min-h-12 text-sm leading-6 text-gray-600">
+                  {item.subtitle}
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href={`https://drive.google.com/file/d/${item.fileId}/view`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-[#17243a] px-5 py-3 text-center text-sm font-semibold text-white"
+                  >
+                    Buka Materi
+                  </a>
+
+                  <a
+                    href={`https://drive.google.com/uc?export=download&id=${item.fileId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-gray-300 bg-white px-5 py-3 text-center text-sm font-semibold text-[#17243a]"
+                  >
+                    Unduh PDF
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-6 text-sm leading-6 text-gray-500">
+            Catatan: Akses dokumen mengikuti pengaturan berbagi Google Drive.
+            Pastikan file dapat diakses oleh siapa saja yang memiliki link.
+          </p>
+        </div>
       </section>
 
-<div id="textbook" className="mt-16 rounded-2xl bg-white p-7 shadow-sm">
-  <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
-    EPS-TOPIK Learning
-  </p>
-
-  <h2 className="mt-2 text-2xl font-bold text-[#17243a]">
-    Textbook Bahasa Korea
-  </h2>
-
-  <p className="mt-3 text-gray-600">
-    Pelajari materi bahasa Korea berdasarkan unit pembelajaran.
-  </p>
-
-  <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-    {Array.from({ length: 5 }, (_, index) => (
-      <button
-        key={index}
-        onClick={() => setSelectedLesson(index)}
-      >
-        <p className="text-sm font-semibold text-yellow-700">
-          UNIT {String(index + 1).padStart(2, "0")}
-        </p>
-        <h3 className="mt-2 text-lg font-bold text-[#17243a]">
-          Materi Pembelajaran {index + 1}
-        </h3>
-        <p className="mt-2 text-sm text-gray-500">
-          Klik untuk membuka unit pembelajaran.
-        </p>
-      </button>
-    ))}
-  </div>
-</div>
-
-{selectedLesson !== null && (
-  <div className="mt-6 rounded-2xl bg-[#f7f5ef] p-6 border border-gray-200">
-    <p className="text-sm font-bold text-yellow-700">
-      EPS-TOPIK TEXTBOOK
-    </p>
-
-    <h2 className="mt-3 text-2xl font-bold text-[#17243a]">
-      UNIT {String(lessons[selectedLesson].number).padStart(2, "0")}
-    </h2>
-
-    <h3 className="mt-2 text-xl font-semibold text-[#17243a]">
-      {lessons[selectedLesson].title}
-    </h3>
-
-    <p className="mt-2 text-lg text-yellow-700">
-      {lessons[selectedLesson].subtitle}
-    </p>
-
-    <div className="mt-5 rounded-xl bg-white p-5">
-      <h4 className="font-bold text-[#17243a]">
-        Materi Pembelajaran
-      </h4>
-
-      <p className="mt-3 leading-7 text-gray-700">
-        {lessons[selectedLesson].description}
-      </p>
-    </div>
-
-    <button
-      onClick={() => setSelectedLesson(null)}
-      className="mt-6 rounded-full bg-[#17243a] px-6 py-3 font-semibold text-white"
-    >
-      Tutup Materi
-    </button>
-  </div>
-)}
- 
       <footer className="bg-[#17243a] px-6 py-7 text-center text-sm text-gray-300">
         © 2026 GAPJAGI CONNECT. Belajar dan berkembang bersama.
       </footer>
     </main>
   );
 }
-
