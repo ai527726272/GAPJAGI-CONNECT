@@ -271,8 +271,7 @@ const speakLetter = (letter: string) => {
     {Array.from({ length: 5 }, (_, index) => (
       <button
         key={index}
-        onClick={() => alert(`UNIT ${index + 1} segera dipelajari`)}
-        className="rounded-xl border border-gray-200 p-5 text-left transition hover:border-yellow-500 hover:bg-yellow-50"
+        onClick={() => setSelectedLesson(index)}
       >
         <p className="text-sm font-semibold text-yellow-700">
           UNIT {String(index + 1).padStart(2, "0")}
@@ -288,6 +287,43 @@ const speakLetter = (letter: string) => {
   </div>
 </div>
 
+{selectedLesson !== null && (
+  <div className="mt-6 rounded-2xl bg-[#f7f5ef] p-6 border border-gray-200">
+    <p className="text-sm font-bold text-yellow-700">
+      EPS-TOPIK TEXTBOOK
+    </p>
+
+    <h2 className="mt-3 text-2xl font-bold text-[#17243a]">
+      UNIT {String(lessons[selectedLesson].number).padStart(2, "0")}
+    </h2>
+
+    <h3 className="mt-2 text-xl font-semibold text-[#17243a]">
+      {lessons[selectedLesson].title}
+    </h3>
+
+    <p className="mt-2 text-lg text-yellow-700">
+      {lessons[selectedLesson].subtitle}
+    </p>
+
+    <div className="mt-5 rounded-xl bg-white p-5">
+      <h4 className="font-bold text-[#17243a]">
+        Materi Pembelajaran
+      </h4>
+
+      <p className="mt-3 leading-7 text-gray-700">
+        {lessons[selectedLesson].description}
+      </p>
+    </div>
+
+    <button
+      onClick={() => setSelectedLesson(null)}
+      className="mt-6 rounded-full bg-[#17243a] px-6 py-3 font-semibold text-white"
+    >
+      Tutup Materi
+    </button>
+  </div>
+)}
+ 
       <footer className="bg-[#17243a] px-6 py-7 text-center text-sm text-gray-300">
         © 2026 GAPJAGI CONNECT. Belajar dan berkembang bersama.
       </footer>
