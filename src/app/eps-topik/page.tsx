@@ -2,48 +2,126 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { examPacks } from "./data/packs";
+import { examPacks, type Question } from "./data/packs";
+
+type View =
+  | "dashboard"
+  | "simulation"
+  | "grammar"
+  | "reading"
+  | "listening"
+  | "progress";
 
 type Mode = "reading" | "listening";
 
+type Result = {
+  date: string;
+  pack: string;
+  type: string;
+  correct: number;
+  total: number;
+  percentage: number;
+};
+
+const grammarLessons = [
+  {
+    title: "은 / 는",
+    subtitle: "Penanda topik",
+    explanation:
+      "은 digunakan setelah kata benda berakhiran konsonan, sedangkan 는 setelah vokal.",
+    examples: ["저는 학생입니다.", "이것은 책입니다."],
+    meaning: ["Saya adalah pelajar.", "Ini adalah buku."],
+  },
+  {
+    title: "이 / 가",
+    subtitle: "Penanda subjek",
+    explanation:
+      "이 digunakan setelah konsonan dan 가 setelah vokal untuk menandai subjek.",
+    examples: ["날씨가 좋습니다.", "책이 있습니다."],
+    meaning: ["Cuacanya bagus.", "Ada buku."],
+  },
+  {
+    title: "을 / 를",
+    subtitle: "Penanda objek",
+    explanation:
+      "을 digunakan setelah konsonan dan 를 setelah vokal untuk menandai objek.",
+    examples: ["밥을 먹습니다.", "물을 마십니다."],
+    meaning: ["Makan nasi.", "Minum air."],
+  },
+  {
+    title: "에",
+    subtitle: "Penanda tempat dan waktu",
+    explanation:
+      "에 dapat menunjukkan tempat tujuan, lokasi keberadaan, atau waktu.",
+    examples: ["회사에 갑니다.", "7시에 일어납니다."],
+    meaning: ["Pergi ke perusahaan.", "Bangun pukul 7."],
+  },
+  {
+    title: "에서",
+    subtitle: "Tempat berlangsungnya aktivitas",
+    explanation:
+      "에서 digunakan untuk menunjukkan tempat suatu aktivitas berlangsung.",
+    examples: ["공장에서 일합니다.", "학교에서 공부합니다."],
+    meaning: ["Bekerja di pabrik.", "Belajar di sekolah."],
+  },
+  {
+    title: "고 싶어요",
+    subtitle: "Menyatakan keinginan",
+    explanation:
+      "Digunakan untuk menyatakan sesuatu yang ingin dilakukan.",
+    examples: ["한국에 가고 싶어요.", "한국어를 배우고 싶어요."],
+    meaning: ["Saya ingin pergi ke Korea.", "Saya ingin belajar bahasa Korea."],
+  },
+];
+
 export default function EpsTopikPage() {
+  const [view, setView] = useState<View>("dashboard");
   const [selectedPack, setSelectedPack] = useState(1);
-  const [started, setStarted] = useState(false);
   const [mode, setMode] = useState<Mode>("reading");
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [finished, setFinished] = useState(false);
   const [seconds, setSeconds] = useState(50 * 60);
+  const [results, setResults] = useState<Result[]>([]);
+  const [grammarIndex, setGrammarIndex] = useState(0);
+  const [practiceAnswers, setPracticeAnswers] = useState<
+    Record<string, number>
+  >({});
+  const [practiceFinished, setPracticeFinished] = useState(false);
 
-  const pack = examPacks.find((item) => item.id === selectedPack)!;
+  const pack = examPacks.find((item) => item.id === selectedPack) ?? examPacks[0];
 
-  const reading = pack.reading;
-  const listening = pack.listening;
+  const allQuestions = [
+    ...pack.reading.map((q) => ({ ...q, section: "reading" as Mode })),
+    ...pack.listening.map((q) => ({ ...q, section: "listening" as Mode })),
+  ];
 
-  const questions = mode === "reading" ? reading : listening;
-
-  const question = questions[current];
-
-  const totalCorrect = [...reading, ...listening].filter(
-    (item) =>
-      answers[`${mode === "reading" ? "reading" : "listening"}-${item.id}`] ===
-      item.answer
-  ).length;
-
-  const allQuestions = [...reading, ...listening];
-
-  const finalScore = allQuestions.filter((item, index) => {
-    const section = index < reading.length ? "reading" : "listening";
-    return answers[`${section}-${item.id}`] === item.answer;
-  }).length;
+  const question = allQuestions[current];
+  const totalQuestions = allQuestions.length;
 
   useEffect(() => {
-    if (!started || finished) return;
+    try {
+      const saved = localStorage.getItem("gapjagi-eps-progress");
+      if (saved) setResults(JSON.parse(saved));
+    } catch {
+      setResults([]);
+    }
+  }, []);
 
-    const timer = window.setInterval(() => {
+  useEffect(() => {
+    try {
+      localStorage.setItem("gapjagi-eps-progress", JSON.stringify(results));
+    } catch {
+      // Penyimpanan browser mungkin tidak tersedia.
+    }
+  }, [results]);
+
+  useEffect(() => {
+    if (view !== "simulation" || finished) return;
+
+    const timer = setInterval(() => {
       setSeconds((previous) => {
         if (previous <= 1) {
-          window.clearInterval(timer);
           setFinished(true);
           return 0;
         }
@@ -51,328 +129,575 @@ export default function EpsTopikPage() {
       });
     }, 1000);
 
-    return () => window.clearInterval(timer);
-  }, [started, finished]);
-
-  function startExam() {
-    setAnswers({});
-    setCurrent(0);
-    setMode("reading");
-    setSeconds(50 * 60);
-    setFinished(false);
-    setStarted(true);
-  }
-
-  function selectAnswer(value: number) {
-    setAnswers((previous) => ({
-      ...previous,
-      [`${mode}-${question.id}`]: value,
-    }));
-  }
-
-  function nextQuestion() {
-    if (current < questions.length - 1) {
-      setCurrent(current + 1);
-      return;
-    }
-
-    if (mode === "reading") {
-      setMode("listening");
-      setCurrent(0);
-      return;
-    }
-
-    setFinished(true);
-  }
-
-  function playAudio() {
-    if (!question.audioText) return;
-
-    window.speechSynthesis.cancel();
-
-    const speech = new SpeechSynthesisUtterance(question.audioText);
-    speech.lang = "ko-KR";
-    speech.rate = 0.85;
-
-    window.speechSynthesis.speak(speech);
-  }
+    return () => clearInterval(timer);
+  }, [view, finished]);
 
   function formatTime(value: number) {
     const minutes = Math.floor(value / 60);
     const remaining = value % 60;
-
-    return `${String(minutes).padStart(2, "0")}:${String(remaining).padStart(2, "0")}`;
+    return `${String(minutes).padStart(2, "0")}:${String(
+      remaining
+    ).padStart(2, "0")}`;
   }
 
-  function backToMenu() {
-    setStarted(false);
-    setFinished(false);
+  function speak(text: string) {
+    if (
+      typeof window === "undefined" ||
+      !("speechSynthesis" in window)
+    ) {
+      alert("Browser ini belum mendukung audio otomatis.");
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "ko-KR";
+    utterance.rate = 0.85;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function startSimulation() {
     setAnswers({});
     setCurrent(0);
     setMode("reading");
     setSeconds(50 * 60);
+    setFinished(false);
+    setView("simulation");
+  }
+
+  function finishSimulation() {
+    if (finished) return;
+
+    const correct = allQuestions.filter(
+      (q) => answers[`${q.section}-${q.id}`] === q.answer
+    ).length;
+
+    const result: Result = {
+      date: new Date().toLocaleString("id-ID"),
+      pack: pack.title,
+      type: "Simulasi Ujian",
+      correct,
+      total: totalQuestions,
+      percentage: Math.round((correct / totalQuestions) * 100),
+    };
+
+    setResults((previous) => [result, ...previous]);
+    setFinished(true);
+  }
+
+  function nextQuestion() {
+    if (current < totalQuestions - 1) {
+      setCurrent((previous) => previous + 1);
+    } else {
+      finishSimulation();
+    }
+  }
+
+  function startPractice(type: Mode) {
+    setMode(type);
+    setCurrent(0);
+    setPracticeAnswers({});
+    setPracticeFinished(false);
+    setView(type);
+  }
+
+  const practiceQuestions =
+    mode === "reading" ? pack.reading : pack.listening;
+
+  function finishPractice() {
+    if (practiceFinished) return;
+
+    const correct = practiceQuestions.filter(
+      (q) => practiceAnswers[String(q.id)] === q.answer
+    ).length;
+
+    const result: Result = {
+      date: new Date().toLocaleString("id-ID"),
+      pack: pack.title,
+      type: mode === "reading" ? "Latihan Membaca" : "Latihan Mendengarkan",
+      correct,
+      total: practiceQuestions.length,
+      percentage: Math.round(
+        (correct / practiceQuestions.length) * 100
+      ),
+    };
+
+    setResults((previous) => [result, ...previous]);
+    setPracticeFinished(true);
+  }
+
+  function goHome() {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setView("dashboard");
+  }
+
+  function MenuButton({
+    target,
+    icon,
+    title,
+    description,
+  }: {
+    target: View;
+    icon: string;
+    title: string;
+    description: string;
+  }) {
+    return (
+      <button
+        onClick={() => setView(target)}
+        className="w-full rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-blue-400 hover:shadow-md"
+      >
+        <div className="mb-3 text-3xl">{icon}</div>
+        <h3 className="font-bold text-slate-800">{title}</h3>
+        <p className="mt-1 text-sm text-slate-500">{description}</p>
+      </button>
+    );
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f5ef] text-[#17243a]">
-      <header className="flex items-center justify-between px-6 py-5 md:px-12">
-        <a href="/" className="text-xl font-extrabold">
-          GAPJAGI <span className="text-[#c49a45]">CONNECT</span>
-        </a>
-        <a href="/" className="text-sm font-semibold">← Beranda</a>
+    <main className="min-h-screen bg-slate-50 text-slate-800">
+      <header className="bg-slate-950 px-5 py-6 text-white">
+        <div className="mx-auto flex max-w-5xl items-center justify-between">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.2em] text-amber-400">
+              GAPJAGI CONNECT
+            </p>
+            <h1 className="mt-1 text-xl font-bold">EPS-TOPIK Learning</h1>
+          </div>
+          <button
+            onClick={goHome}
+            className="rounded-lg border border-slate-600 px-3 py-2 text-sm"
+          >
+            Beranda
+          </button>
+        </div>
       </header>
 
-      <section className="bg-[#17243a] px-6 py-12 text-white md:px-12">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-bold tracking-widest text-[#d7b66c]">
-            EPS-TOPIK EXAM CENTER
-          </p>
-          <h1 className="mt-3 text-3xl font-extrabold md:text-5xl">
-            Simulasi Ujian EPS-TOPIK
-          </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-300">
-            Satu rangkaian ujian membaca dan mendengarkan dalam waktu 50 menit.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-10 md:px-12">
-        {!started && !finished && (
+      <div className="mx-auto max-w-5xl px-4 py-6">
+        {view === "dashboard" && (
           <>
-            <h2 className="text-2xl font-extrabold">Pilih Paket Ujian</h2>
-            <p className="mt-2 text-sm text-gray-600">
-              20 paket latihan dengan tingkat kesulitan bertahap.
-            </p>
+            <section className="mb-6 rounded-2xl bg-gradient-to-r from-slate-900 to-blue-900 p-6 text-white">
+              <p className="text-sm text-blue-200">Pusat pembelajaran</p>
+              <h2 className="mt-2 text-2xl font-bold">
+                Persiapkan Ujian EPS-TOPIK
+              </h2>
+              <p className="mt-2 text-sm text-slate-200">
+                Belajar, berlatih, dan evaluasi kemampuan bahasa Korea.
+              </p>
+            </section>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-5">
-              {examPacks.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => setSelectedPack(item.id)}
-                  className={`rounded-xl border p-4 text-left ${
-                    selectedPack === item.id
-                      ? "border-[#c49a45] bg-white shadow-md"
-                      : "border-gray-200 bg-white"
-                  }`}
-                >
-                  <span className="block text-lg font-extrabold">
-                    {String(item.id).padStart(2, "0")}
-                  </span>
-                  <span className="mt-1 block text-xs text-gray-500">
-                    {item.level}
-                  </span>
-                </button>
-              ))}
+            <div className="mb-5 grid grid-cols-2 gap-3">
+              <div className="rounded-xl bg-white p-4 shadow-sm">
+                <p className="text-xs text-slate-500">Total latihan selesai</p>
+                <p className="mt-1 text-2xl font-bold text-blue-800">
+                  {results.length}
+                </p>
+              </div>
+              <div className="rounded-xl bg-white p-4 shadow-sm">
+                <p className="text-xs text-slate-500">Rata-rata nilai</p>
+                <p className="mt-1 text-2xl font-bold text-blue-800">
+                  {results.length
+                    ? Math.round(
+                        results.reduce((sum, item) => sum + item.percentage, 0) /
+                          results.length
+                      )
+                    : 0}
+                  %
+                </p>
+              </div>
             </div>
 
-            <div className="mt-8 rounded-2xl bg-white p-6 shadow-sm">
-              <h3 className="text-xl font-extrabold">{pack.title}</h3>
-              <p className="mt-2 text-sm text-gray-500">{pack.description}</p>
-
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl bg-[#f7f5ef] p-5">
-                  <p className="text-2xl">📖</p>
-                  <p className="mt-3 font-bold">Membaca (읽기)</p>
-                  <p className="mt-1 text-sm text-gray-500">20 soal</p>
-                </div>
-
-                <div className="rounded-xl bg-[#f7f5ef] p-5">
-                  <p className="text-2xl">🎧</p>
-                  <p className="mt-3 font-bold">Mendengarkan (듣기)</p>
-                  <p className="mt-1 text-sm text-gray-500">20 soal</p>
-                </div>
-              </div>
-
-              <div className="mt-5 rounded-xl bg-[#17243a] p-5 text-white">
-                <p className="text-sm text-gray-300">Total waktu ujian</p>
-                <p className="mt-1 text-3xl font-extrabold">50:00</p>
-                <p className="mt-1 text-xs text-gray-300">40 soal dalam satu sesi</p>
-              </div>
-
-              <button
-                onClick={startExam}
-                className="mt-6 w-full rounded-full bg-[#17243a] px-6 py-4 font-bold text-white"
+            <div className="mb-4">
+              <label className="mb-2 block text-sm font-semibold">
+                Pilih paket latihan
+              </label>
+              <select
+                value={selectedPack}
+                onChange={(e) => setSelectedPack(Number(e.target.value))}
+                className="w-full rounded-xl border border-slate-300 bg-white p-3"
               >
-                Mulai Ujian →
-              </button>
+                {examPacks.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.title} — {item.level}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <h2 className="mb-3 text-lg font-bold">Menu Pembelajaran</h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <MenuButton
+                target="simulation"
+                icon="📝"
+                title="Simulasi Ujian"
+                description="40 soal Reading dan Listening dalam 50 menit."
+              />
+              <MenuButton
+                target="grammar"
+                icon="📚"
+                title="Tata Bahasa Korea"
+                description="Pelajari pola kalimat dan contoh penggunaannya."
+              />
+              <MenuButton
+                target="reading"
+                icon="📖"
+                title="Latihan Membaca"
+                description="Latihan soal pemahaman bacaan."
+              />
+              <MenuButton
+                target="listening"
+                icon="🎧"
+                title="Latihan Mendengarkan"
+                description="Latihan memahami percakapan bahasa Korea."
+              />
+              <MenuButton
+                target="progress"
+                icon="📊"
+                title="Progress Belajar"
+                description="Lihat riwayat dan perkembangan nilai latihan."
+              />
             </div>
           </>
         )}
 
-        {started && !finished && (
-          <div className="rounded-2xl bg-white p-5 shadow-sm md:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-sm font-bold text-[#b18a3c]">
-                  {pack.title} · {mode === "reading" ? "MEMBACA (읽기)" : "MENDENGARKAN (듣기)"}
-                </p>
-                <h2 className="mt-1 text-xl font-extrabold">
-                  Soal {current + 1} dari 20
-                </h2>
-              </div>
+        {view === "grammar" && (
+          <section>
+            <h2 className="mb-2 text-xl font-bold">Tata Bahasa Korea</h2>
+            <p className="mb-5 text-sm text-slate-500">
+              Materi dasar tata bahasa untuk persiapan EPS-TOPIK.
+            </p>
 
-              <div className="rounded-xl bg-[#17243a] px-4 py-3 text-lg font-extrabold text-white">
-                {formatTime(seconds)}
-              </div>
-            </div>
-
-            <div className="mt-5 flex gap-2">
-              <div className={`flex-1 rounded-lg p-3 text-center text-xs font-bold ${
-                mode === "reading" ? "bg-[#17243a] text-white" : "bg-gray-100"
-              }`}>
-                📖 Membaca
-              </div>
-              <div className={`flex-1 rounded-lg p-3 text-center text-xs font-bold ${
-                mode === "listening" ? "bg-[#17243a] text-white" : "bg-gray-100"
-              }`}>
-                🎧 Mendengarkan
-              </div>
-            </div>
-
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-gray-100">
-              <div
-                className="h-full bg-[#c49a45]"
-                style={{
-                  width: `${((mode === "reading" ? current + 1 : 20 + current + 1) / 40) * 100}%`,
-                }}
-              />
-            </div>
-
-            {mode === "listening" && (
-              <button
-                onClick={playAudio}
-                className="mt-8 rounded-full bg-[#17243a] px-6 py-3 font-bold text-white"
-              >
-                ▶ Putar Audio Korea
-              </button>
-            )}
-
-            <div className="mt-8 rounded-xl bg-[#f7f5ef] p-6">
-              <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
-                Pertanyaan
-              </p>
-              <h3 className="mt-3 text-lg font-bold leading-8">
-                {question.question}
-              </h3>
-            </div>
-
-            <div className="mt-6 space-y-3">
-              {question.options.map((option, index) => (
-                <button
-                  key={index}
-                  onClick={() => selectAnswer(index)}
-                  className={`w-full rounded-xl border p-4 text-left text-sm font-medium ${
-                    answers[`${mode}-${question.id}`] === index
-                      ? "border-[#c49a45] bg-[#fffaf0]"
-                      : "border-gray-200 bg-white"
-                  }`}
+            <div className="space-y-3">
+              {grammarLessons.map((lesson, index) => (
+                <article
+                  key={lesson.title}
+                  className="rounded-xl border bg-white p-4 shadow-sm"
                 >
-                  <span className="mr-3 font-extrabold text-[#b18a3c]">
-                    {String.fromCharCode(65 + index)}.
-                  </span>
-                  {option}
-                </button>
+                  <h3 className="font-bold text-blue-900">
+                    {index + 1}. {lesson.title}
+                  </h3>
+                  <p className="text-xs text-slate-500">{lesson.subtitle}</p>
+                  <p className="my-3 text-sm">{lesson.explanation}</p>
+                  {lesson.examples.map((example, i) => (
+                    <div key={example} className="mt-2 rounded-lg bg-slate-50 p-3">
+                      <p className="font-semibold">{example}</p>
+                      <p className="text-sm text-slate-500">
+                        {lesson.meaning[i]}
+                      </p>
+                      <button
+                        onClick={() => speak(example)}
+                        className="mt-2 text-sm font-semibold text-blue-700"
+                      >
+                        🔊 Dengarkan
+                      </button>
+                    </div>
+                  ))}
+                </article>
               ))}
             </div>
-
-            <div className="mt-8 flex flex-wrap justify-between gap-3">
-              <button
-                disabled={current === 0}
-                onClick={() => setCurrent(current - 1)}
-                className="rounded-full border border-gray-300 px-5 py-3 text-sm font-bold disabled:opacity-30"
-              >
-                ← Sebelumnya
-              </button>
-
-              <button
-                onClick={nextQuestion}
-                className="rounded-full bg-[#17243a] px-6 py-3 text-sm font-bold text-white"
-              >
-                {current === 19
-                  ? mode === "reading"
-                    ? "Lanjut Mendengarkan →"
-                    : "Selesaikan Ujian"
-                  : "Berikutnya →"}
-              </button>
-            </div>
-          </div>
+          </section>
         )}
 
-        {finished && (
-          <div className="rounded-2xl bg-white p-6 shadow-sm md:p-8">
-            <p className="text-sm font-bold text-[#b18a3c]">HASIL SIMULASI</p>
-            <h2 className="mt-2 text-3xl font-extrabold">Ujian Selesai!</h2>
+        {view === "simulation" && (
+          <section>
+            <h2 className="mb-4 text-xl font-bold">Simulasi Ujian EPS-TOPIK</h2>
 
-            <div className="mt-6 rounded-xl bg-[#17243a] p-7 text-center text-white">
-              <p className="text-sm text-gray-300">Nilai Total</p>
-              <p className="mt-2 text-5xl font-extrabold">
-                {Math.round((finalScore / 40) * 100)}
-              </p>
-              <p className="mt-2 text-sm text-gray-300">
-                {finalScore} benar dari 40 soal
-              </p>
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-[#f7f5ef] p-4">
-                <p className="text-sm text-gray-500">Membaca</p>
-                <p className="mt-1 text-2xl font-extrabold">
-                  {reading.filter(q => answers[`reading-${q.id}`] === q.answer).length}/20
-                </p>
-              </div>
-              <div className="rounded-xl bg-[#f7f5ef] p-4">
-                <p className="text-sm text-gray-500">Mendengarkan</p>
-                <p className="mt-1 text-2xl font-extrabold">
-                  {listening.filter(q => answers[`listening-${q.id}`] === q.answer).length}/20
-                </p>
-              </div>
-            </div>
-
-            <h3 className="mt-8 text-xl font-extrabold">Pembahasan Jawaban</h3>
-
-            <div className="mt-4 space-y-4">
-              {allQuestions.map((item, index) => {
-                const section = index < 20 ? "reading" : "listening";
-                const userAnswer = answers[`${section}-${item.id}`];
-                const correct = userAnswer === item.answer;
-
-                return (
-                  <div key={`${section}-${item.id}`} className="rounded-xl border border-gray-200 p-4">
-                    <p className="text-xs font-bold text-[#b18a3c]">
-                      {section === "reading" ? "MEMBACA" : "MENDENGARKAN"} · SOAL {index < 20 ? index + 1 : index - 19}
-                    </p>
-                    <p className="mt-2 font-bold">{item.question}</p>
-                    <p className={`mt-2 text-sm font-bold ${correct ? "text-green-700" : "text-red-600"}`}>
-                      {correct ? "Benar" : "Belum tepat"}
-                    </p>
-                    <p className="mt-1 text-sm text-gray-600">
-                      Jawaban: {item.options[item.answer]}
-                    </p>
-                    <p className="mt-2 text-sm text-gray-500">{item.explanation}</p>
+            {!finished ? (
+              <>
+                <div className="mb-4 flex items-center justify-between rounded-xl bg-slate-900 p-4 text-white">
+                  <div>
+                    <p className="text-xs text-slate-300">Waktu tersisa</p>
+                    <p className="text-2xl font-bold">{formatTime(seconds)}</p>
                   </div>
-                );
-              })}
+                  <div className="text-right">
+                    <p className="text-xs text-slate-300">Nomor soal</p>
+                    <p className="text-xl font-bold">
+                      {current + 1}/{totalQuestions}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mb-4 h-2 overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    className="h-full bg-blue-700"
+                    style={{
+                      width: `${((current + 1) / totalQuestions) * 100}%`,
+                    }}
+                  />
+                </div>
+
+                <div className="rounded-2xl border bg-white p-5 shadow-sm">
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
+                    {question.section === "reading"
+                      ? "READING / MEMBACA"
+                      : "LISTENING / MENDENGARKAN"}
+                  </span>
+
+                  <h3 className="my-5 text-lg font-bold">
+                    {question.question}
+                  </h3>
+
+                  {question.section === "listening" && question.audioText && (
+                    <button
+                      onClick={() => speak(question.audioText!)}
+                      className="mb-5 w-full rounded-xl bg-blue-50 p-4 font-semibold text-blue-800"
+                    >
+                      🔊 Putar Audio Bahasa Korea
+                    </button>
+                  )}
+
+                  <div className="space-y-3">
+                    {question.options.map((option, index) => {
+                      const key = `${question.section}-${question.id}`;
+                      const chosen = answers[key] === index;
+
+                      return (
+                        <button
+                          key={index}
+                          onClick={() =>
+                            setAnswers((previous) => ({
+                              ...previous,
+                              [key]: index,
+                            }))
+                          }
+                          className={`w-full rounded-xl border p-4 text-left ${
+                            chosen
+                              ? "border-blue-700 bg-blue-50 font-semibold"
+                              : "border-slate-200 bg-white"
+                          }`}
+                        >
+                          {String.fromCharCode(65 + index)}. {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-6 flex justify-between gap-3">
+                    <button
+                      disabled={current === 0}
+                      onClick={() => setCurrent((previous) => previous - 1)}
+                      className="rounded-xl border px-4 py-3 disabled:opacity-40"
+                    >
+                      Sebelumnya
+                    </button>
+                    <button
+                      onClick={nextQuestion}
+                      className="rounded-xl bg-blue-800 px-5 py-3 font-semibold text-white"
+                    >
+                      {current === totalQuestions - 1
+                        ? "Selesaikan"
+                        : "Berikutnya"}
+                    </button>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="rounded-2xl bg-white p-6 text-center shadow-sm">
+                <div className="text-4xl">🏆</div>
+                <h3 className="mt-3 text-xl font-bold">Ujian Selesai</h3>
+                <p className="mt-2 text-slate-500">Hasil simulasi kamu</p>
+                <p className="my-4 text-4xl font-bold text-blue-800">
+                  {Math.round(
+                    (allQuestions.filter(
+                      (q) => answers[`${q.section}-${q.id}`] === q.answer
+                    ).length /
+                      totalQuestions) *
+                      100
+                  )}
+                  %
+                </p>
+                <p>
+                  Benar{" "}
+                  {
+                    allQuestions.filter(
+                      (q) => answers[`${q.section}-${q.id}`] === q.answer
+                    ).length
+                  }{" "}
+                  dari {totalQuestions} soal
+                </p>
+                <button
+                  onClick={goHome}
+                  className="mt-6 rounded-xl bg-blue-800 px-6 py-3 font-semibold text-white"
+                >
+                  Kembali ke Dashboard
+                </button>
+              </div>
+            )}
+          </section>
+        )}
+
+        {(view === "reading" || view === "listening") && (
+          <section>
+            <h2 className="mb-2 text-xl font-bold">
+              {view === "reading"
+                ? "Latihan Membaca"
+                : "Latihan Mendengarkan"}
+            </h2>
+            <p className="mb-4 text-sm text-slate-500">
+              {pack.title} — {pack.level}
+            </p>
+
+            {!practiceFinished ? (
+              <div className="rounded-2xl border bg-white p-5 shadow-sm">
+                <div className="mb-4 flex justify-between text-sm text-slate-500">
+                  <span>
+                    Soal {current + 1} dari {practiceQuestions.length}
+                  </span>
+                  <span>
+                    {view === "reading" ? "READING" : "LISTENING"}
+                  </span>
+                </div>
+
+                <h3 className="mb-5 font-bold">
+                  {practiceQuestions[current].question}
+                </h3>
+
+                {view === "listening" &&
+                  practiceQuestions[current].audioText && (
+                    <button
+                      onClick={() =>
+                        speak(practiceQuestions[current].audioText!)
+                      }
+                      className="mb-5 w-full rounded-xl bg-blue-50 p-4 font-semibold text-blue-800"
+                    >
+                      🔊 Putar Audio
+                    </button>
+                  )}
+
+                <div className="space-y-3">
+                  {practiceQuestions[current].options.map((option, index) => (
+                    <button
+                      key={index}
+                      onClick={() =>
+                        setPracticeAnswers((previous) => ({
+                          ...previous,
+                          [String(practiceQuestions[current].id)]: index,
+                        }))
+                      }
+                      className={`w-full rounded-xl border p-4 text-left ${
+                        practiceAnswers[
+                          String(practiceQuestions[current].id)
+                        ] === index
+                          ? "border-blue-700 bg-blue-50 font-semibold"
+                          : "border-slate-200"
+                      }`}
+                    >
+                      {String.fromCharCode(65 + index)}. {option}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  onClick={() => {
+                    if (current < practiceQuestions.length - 1) {
+                      setCurrent((previous) => previous + 1);
+                    } else {
+                      finishPractice();
+                    }
+                  }}
+                  className="mt-6 w-full rounded-xl bg-blue-800 p-3 font-semibold text-white"
+                >
+                  {current === practiceQuestions.length - 1
+                    ? "Selesaikan Latihan"
+                    : "Soal Berikutnya"}
+                </button>
+              </div>
+            ) : (
+              <div className="rounded-2xl bg-white p-6 text-center shadow-sm">
+                <h3 className="text-xl font-bold">Latihan Selesai!</h3>
+                <p className="my-4 text-3xl font-bold text-blue-800">
+                  {Math.round(
+                    (practiceQuestions.filter(
+                      (q) => practiceAnswers[String(q.id)] === q.answer
+                    ).length /
+                      practiceQuestions.length) *
+                      100
+                  )}
+                  %
+                </p>
+                <p>
+                  Benar{" "}
+                  {
+                    practiceQuestions.filter(
+                      (q) => practiceAnswers[String(q.id)] === q.answer
+                    ).length
+                  }{" "}
+                  dari {practiceQuestions.length} soal.
+                </p>
+                <button
+                  onClick={goHome}
+                  className="mt-5 rounded-xl bg-blue-800 px-6 py-3 text-white"
+                >
+                  Kembali ke Dashboard
+                </button>
+              </div>
+            )}
+          </section>
+        )}
+
+        {view === "progress" && (
+          <section>
+            <h2 className="mb-2 text-xl font-bold">Progress Belajar</h2>
+            <p className="mb-5 text-sm text-slate-500">
+              Riwayat hasil simulasi dan latihan yang tersimpan di browser ini.
+            </p>
+
+            <div className="mb-4 grid grid-cols-2 gap-3">
+              <div className="rounded-xl bg-white p-4 shadow-sm">
+                <p className="text-xs text-slate-500">Jumlah latihan</p>
+                <p className="text-2xl font-bold">{results.length}</p>
+              </div>
+              <div className="rounded-xl bg-white p-4 shadow-sm">
+                <p className="text-xs text-slate-500">Rata-rata nilai</p>
+                <p className="text-2xl font-bold">
+                  {results.length
+                    ? Math.round(
+                        results.reduce((sum, item) => sum + item.percentage, 0) /
+                          results.length
+                      )
+                    : 0}
+                  %
+                </p>
+              </div>
             </div>
 
-            <button
-              onClick={startExam}
-              className="mt-8 w-full rounded-full bg-[#17243a] px-6 py-4 font-bold text-white"
-            >
-              Ulangi Ujian
-            </button>
-
-            <button
-              onClick={backToMenu}
-              className="mt-3 w-full rounded-full border border-gray-300 px-6 py-4 font-bold"
-            >
-              Kembali ke Paket
-            </button>
-          </div>
+            {results.length === 0 ? (
+              <div className="rounded-xl bg-white p-6 text-center text-slate-500">
+                Belum ada hasil latihan. Mulai latihan untuk melihat progress.
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {results.map((item, index) => (
+                  <article
+                    key={`${item.date}-${index}`}
+                    className="rounded-xl border bg-white p-4 shadow-sm"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <h3 className="font-bold">{item.type}</h3>
+                        <p className="text-xs text-slate-500">{item.date}</p>
+                        <p className="mt-1 text-sm">{item.pack}</p>
+                      </div>
+                      <p className="text-xl font-bold text-blue-800">
+                        {item.percentage}%
+                      </p>
+                    </div>
+                    <p className="mt-2 text-sm text-slate-500">
+                      Benar {item.correct} dari {item.total} soal
+                    </p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
         )}
-      </section>
+      </div>
 
-      <footer className="border-t border-gray-200 px-6 py-8 text-center text-sm text-gray-500">
-        © 2026 GAPJAGI CONNECT
+      <footer className="mt-8 border-t bg-white px-5 py-5 text-center text-xs text-slate-400">
+        GAPJAGI CONNECT · EPS-TOPIK Learning
       </footer>
     </main>
   );
