@@ -254,6 +254,40 @@ const speakLetter = (letter: string) => {
 </div>
       </section>
 
+<div id="textbook" className="mt-16 rounded-2xl bg-white p-7 shadow-sm">
+  <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
+    EPS-TOPIK Learning
+  </p>
+
+  <h2 className="mt-2 text-2xl font-bold text-[#17243a]">
+    Textbook Bahasa Korea
+  </h2>
+
+  <p className="mt-3 text-gray-600">
+    Pelajari materi bahasa Korea berdasarkan unit pembelajaran.
+  </p>
+
+  <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+    {Array.from({ length: 5 }, (_, index) => (
+      <button
+        key={index}
+        onClick={() => alert(`UNIT ${index + 1} segera dipelajari`)}
+        className="rounded-xl border border-gray-200 p-5 text-left transition hover:border-yellow-500 hover:bg-yellow-50"
+      >
+        <p className="text-sm font-semibold text-yellow-700">
+          UNIT {String(index + 1).padStart(2, "0")}
+        </p>
+        <h3 className="mt-2 text-lg font-bold text-[#17243a]">
+          Materi Pembelajaran {index + 1}
+        </h3>
+        <p className="mt-2 text-sm text-gray-500">
+          Klik untuk membuka unit pembelajaran.
+        </p>
+      </button>
+    ))}
+  </div>
+</div>
+
       <footer className="bg-[#17243a] px-6 py-7 text-center text-sm text-gray-300">
         © 2026 GAPJAGI CONNECT. Belajar dan berkembang bersama.
       </footer>
