@@ -361,7 +361,7 @@ export default function BelajarKoreaPage() {
 
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
-  href={`https://drive.google.com/file/d/${item.fileId}/view`}
+  href={`/materi/${item.number}`}
   target="_blank"
   rel="noopener noreferrer"
   style={{
