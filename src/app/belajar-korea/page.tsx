@@ -361,13 +361,24 @@ export default function BelajarKoreaPage() {
 
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
-                      href={`https://drive.google.com/file/d/${item.fileId}/view`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-yellow-700"
-                    >
-                      Buka Materi ↗
-                    </a>
+  href={`https://drive.google.com/file/d/${item.fileId}/view`}
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#17243a",
+    color: "#ffffff",
+    padding: "12px 22px",
+    borderRadius: "999px",
+    fontSize: "14px",
+    fontWeight: 700,
+    textDecoration: "none"
+  }}
+>
+  Buka Materi ↗
+</a>
                     <a
                       href={`https://drive.google.com/uc?export=download&id=${item.fileId}`}
                       target="_blank"
