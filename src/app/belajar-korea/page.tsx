@@ -82,7 +82,8 @@ const materials = [
 export default function BelajarKoreaPage() {
   const [selected, setSelected] = useState(vowels[0]);
   const [category, setCategory] = useState("vowels");
-
+const [materialCategory, setMaterialCategory] = useState("Semua");
+const [searchMaterial, setSearchMaterial] = useState("");
   const letters = category === "vowels" ? vowels : consonants;
 
   const speakLetter = (letter: string) => {
