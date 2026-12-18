@@ -86,6 +86,18 @@ const [materialCategory, setMaterialCategory] = useState("Semua");
 const [searchMaterial, setSearchMaterial] = useState("");
   const letters = category === "vowels" ? vowels : consonants;
 
+const filteredMaterials = materials.filter((item) => {
+  const matchesCategory =
+    materialCategory === "Semua" ||
+    item.category === materialCategory;
+
+  const matchesSearch =
+    item.title.toLowerCase().includes(searchMaterial.toLowerCase()) ||
+    item.subtitle.toLowerCase().includes(searchMaterial.toLowerCase());
+
+  return matchesCategory && matchesSearch;
+});
+
   const speakLetter = (letter: string) => {
     if (!("speechSynthesis" in window)) {
       alert("Browser tidak mendukung fitur suara.");
@@ -272,8 +284,32 @@ const [searchMaterial, setSearchMaterial] = useState("");
             Pilih materi untuk membuka atau mengunduh dokumen PDF.
           </p>
 
+<input
+  type="text"
+  value={searchMaterial}
+  onChange={(e) => setSearchMaterial(e.target.value)}
+  placeholder="Cari materi Korea..."
+  className="mt-6 w-full rounded-xl border border-gray-300 bg-white px-5 py-4 text-sm outline-none focus:border-yellow-600"
+/>
+
+<div className="mt-5 flex flex-wrap gap-2">
+  {["Semua", "Budaya Korea", "Kosakata", "Tradisi Korea"].map((item) => (
+    <button
+      key={item}
+      onClick={() => setMaterialCategory(item)}
+      className={`rounded-full px-4 py-2 text-sm font-semibold ${
+        materialCategory === item
+          ? "bg-[#17243a] text-white"
+          : "border border-gray-300 bg-white text-[#17243a]"
+      }`}
+    >
+      {item}
+    </button>
+  ))}
+</div>
+
           <div className="mt-7 grid gap-5 sm:grid-cols-2">
-            {materials.map((item) => (
+            {filteredMaterials.map((item) => (
               <div
                 key={item.fileId}
                 className="rounded-2xl border border-gray-200 bg-[#f7f5ef] p-6 transition hover:border-yellow-600"
@@ -321,7 +357,11 @@ const [searchMaterial, setSearchMaterial] = useState("");
               </div>
             ))}
           </div>
-
+{filteredMaterials.length === 0 && (
+  <p className="mt-6 rounded-xl bg-[#f7f5ef] p-6 text-center text-gray-500">
+    Materi tidak ditemukan. Coba kata kunci lain.
+  </p>
+)}
           <p className="mt-6 text-sm leading-6 text-gray-500">
             Catatan: Akses dokumen mengikuti pengaturan berbagi Google Drive.
             Pastikan file dapat diakses oleh siapa saja yang memiliki link.
