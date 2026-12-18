@@ -53,28 +53,28 @@ const materials = [
     subtitle: "Ringkasan materi kebudayaan Korea.",
     fileId: "1SsnZMD2h18rv0WMlTv-6Qz9SsNajAfOU",
     category: "Budaya Korea",
-    number: "01"
+    number: "1"
   },
   {
     title: "Kosakata Gambar TB 2024",
     subtitle: "Materi kosakata bahasa Korea bergambar.",
     fileId: "1ZlBI9BVwX9GldpXfeaFK_3j-esq5ZyU6",
     category: "Kosakata",
-    number: "02"
+    number: "2"
   },
   {
     title: "한국 문화 100선",
     subtitle: "100 pilihan materi budaya Korea untuk pelajar asing.",
     fileId: "1cFbsp_bMKyWv4MsEsemA4IMqw-wK2gsI",
     category: "Budaya Korea",
-    number: "03"
+    number: "3"
   },
   {
     title: "정월대보름",
     subtitle: "Materi tentang perayaan Jeongwol Daeboreum.",
     fileId: "1MnHizzGcbrfuhmsNxLlfRImeVGR-IBLu",
     category: "Tradisi Korea",
-    number: "04"
+    number: "4"
   }
 ];
 
