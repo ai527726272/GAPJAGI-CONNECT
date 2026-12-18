@@ -359,6 +359,18 @@ export default function EpsTopikPage() {
                 title="Progress Belajar"
                 description="Lihat riwayat dan perkembangan nilai latihan."
               />
+              <a
+  href="/belajar-korea"
+  className="w-full rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-blue-400 hover:shadow-md"
+>
+  <div className="mb-3 text-3xl">📂</div>
+  <h3 className="font-bold text-slate-800">
+    Perpustakaan Digital
+  </h3>
+  <p className="mt-1 text-sm text-slate-500">
+    Akses rangkuman budaya, kosakata, dan materi PDF Korea.
+  </p>
+</a>
             </div>
           </>
         )}
