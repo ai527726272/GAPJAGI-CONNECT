@@ -135,17 +135,6 @@ const toggleFavorite = (fileId: string) => {
 
   return matchesCategory && matchesSearch && matchesFavorite;
 });
-    const matchesCategory =
-      materialCategory === "Semua" ||
-      item.category === materialCategory;
-
-    const matchesSearch =
-      item.title.toLowerCase().includes(searchMaterial.toLowerCase()) ||
-      item.subtitle.toLowerCase().includes(searchMaterial.toLowerCase());
-
-    return matchesCategory && matchesSearch;
-  });
-
   const speakLetter = (letter: string) => {
     if (!("speechSynthesis" in window)) {
       alert("Browser tidak mendukung fitur suara.");
