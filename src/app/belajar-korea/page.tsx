@@ -261,10 +261,8 @@ const toggleFavorite = (fileId: string) => {
               🔊 Dengarkan Suara
             </button>
           </div>
-        </div>
-
-          <div id="textbook" className="mt-16">
-          <div className="rounded-3xl bg-[#17243a] p-8 text-white md:p-10">
+              <div id="textbook" className="mt-16">
+        <div className="rounded-3xl bg-[#17243a] p-8 text-white md:p-10">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-400">
               GAPJAGI Digital Library
             </p>
