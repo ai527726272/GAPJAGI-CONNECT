@@ -477,6 +477,72 @@ const toggleFavorite = (fileId: string) => {
             Catatan: Seluruh dokumen mengikuti pengaturan akses Google Drive.
             Pastikan file dapat diakses oleh siapa saja yang memiliki tautan.
           </p>
+          <div className="mt-12">
+  <div className="mb-6">
+    <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
+      EPS-TOPIK Learning
+    </p>
+    <h2 className="mt-2 text-2xl font-bold">
+      Textbook Bahasa Korea
+    </h2>
+    <p className="mt-2 text-sm text-gray-500">
+      Koleksi buku standar bahasa Korea untuk persiapan EPS-TOPIK.
+    </p>
+  </div>
+
+  <div className="grid gap-5 sm:grid-cols-2">
+    {[
+      {
+        title: "Bahasa Korea 1",
+        subtitle: "Buku standar EPS-TOPIK jilid pertama.",
+        volume: "JILID 01",
+        color: "bg-rose-50 text-rose-700"
+      },
+      {
+        title: "Bahasa Korea 2",
+        subtitle: "Buku standar EPS-TOPIK jilid kedua.",
+        volume: "JILID 02",
+        color: "bg-blue-50 text-blue-700"
+      }
+    ].map((book) => (
+      <article
+        key={book.volume}
+        className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+      >
+        <div className={`rounded-xl p-8 text-center ${book.color}`}>
+          <p className="text-sm font-bold tracking-widest">
+            BUKU STANDAR EPS-TOPIK
+          </p>
+          <h3 className="mt-4 text-4xl font-bold">
+            한국어
+          </h3>
+          <p className="mt-2 text-lg font-semibold">
+            {book.title}
+          </p>
+          <p className="mt-4 text-xs font-bold">
+            {book.volume}
+          </p>
+        </div>
+
+        <h3 className="mt-5 text-xl font-bold">
+          {book.title}
+        </h3>
+        <p className="mt-2 text-sm text-gray-500">
+          {book.subtitle}
+        </p>
+
+        <a
+          href="https://eps.hrdkorea.or.kr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex rounded-full bg-[#17243a] px-6 py-3 text-sm font-semibold text-white"
+        >
+          Buka E-Book HRD Korea ↗
+        </a>
+      </article>
+    ))}
+  </div>
+</div>
         </div>
       </section>
 
