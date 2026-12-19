@@ -19,12 +19,22 @@ const materials: Record<string, { title: string; fileId: string; category: strin
     fileId: "1cFbsp_bMKyWv4MsEsemA4IMqw-wK2gsI",
     category: "Budaya Korea"
   },
-  "4": {
-    title: "정월대보름",
-    fileId: "1MnHizzGcbrfuhmsNxLlfRImeVGR-IBLu",
-    category: "Tradisi Korea"
-  }
-};
+      "4": {
+      title: "정월대보름",
+      fileId: "1MnHizzGcbrfuhmsNxLlfRImeVGR-IBLu",
+      category: "Tradisi Korea"
+    },
+    "5": {
+      title: "Textbook Bahasa Korea 1",
+      fileId: "1uz0iPTsY7ymCK_5oTb5EhwUrb8y9PSXA",
+      category: "Bahasa Korea"
+    },
+    "6": {
+      title: "Textbook Bahasa Korea 2",
+      fileId: "1lOyIbHlw-Y0Dy5G_GlyavPM2XXkGnUPt",
+      category: "Bahasa Korea"
+    }
+  };
 
 export default function MateriPage() {
   const params = useParams();
