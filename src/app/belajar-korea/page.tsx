@@ -80,9 +80,11 @@ const materials = [
 
 const categories = [
   "Semua",
+  "Bahasa Korea",
   "Budaya Korea",
   "Kosakata",
-  "Tradisi Korea"
+  "Tradisi Korea",
+  "Kehidupan di Korea"
 ];
 
 export default function BelajarKoreaPage() {
