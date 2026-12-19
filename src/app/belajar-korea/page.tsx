@@ -179,15 +179,23 @@ const toggleFavorite = (fileId: string) => {
 
       <section className="mx-auto max-w-6xl px-6 py-12">
         <h2 className="text-2xl font-bold">Pilih Materi</h2>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <a href="#hangul" className="rounded-full bg-[#17243
-          <a href="#kosakata" className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold">
-            Kosakata
-          </a>
-          <a href="#textbook" className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold">
-            Perpustakaan Digital
-          </a>
-        </div>
+        
+<div className="mt-5 flex flex-wrap gap-3">
+  <a
+    href="#hangul"
+    className="rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white"
+  >
+    Hangul
+  </a>
+
+  <a
+    href="#textbook"
+    className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-[#17243a]"
+  >
+    Perpustakaan Digital
+  </a>
+</div>
+
 
         <a href="#hangul" className="rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white">
   Hangul
