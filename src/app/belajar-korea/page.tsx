@@ -32,21 +32,6 @@ const consonants = [
   { letter: "ㅎ", sound: "h", name: "Hieut" }
 ];
 
-const vocabulary = [
-  { korean: "안녕하세요", meaning: "Halo", category: "Salam" },
-  { korean: "감사합니다", meaning: "Terima kasih", category: "Salam" },
-  { korean: "안녕히 가세요", meaning: "Selamat jalan", category: "Salam" },
-  { korean: "네", meaning: "Ya", category: "Dasar" },
-  { korean: "아니요", meaning: "Tidak", category: "Dasar" },
-  { korean: "하나", meaning: "Satu", category: "Angka" },
-  { korean: "둘", meaning: "Dua", category: "Angka" },
-  { korean: "셋", meaning: "Tiga", category: "Angka" },
-  { korean: "물", meaning: "Air", category: "Makanan" },
-  { korean: "밥", meaning: "Nasi", category: "Makanan" },
-  { korean: "회사", meaning: "Perusahaan", category: "Pekerjaan" },
-  { korean: "일하다", meaning: "Bekerja", category: "Pekerjaan" }
-];
-
 const materials = [
   {
     title: "Rangkuman Budaya Korea",
@@ -195,9 +180,7 @@ const toggleFavorite = (fileId: string) => {
       <section className="mx-auto max-w-6xl px-6 py-12">
         <h2 className="text-2xl font-bold">Pilih Materi</h2>
         <div className="mt-5 flex flex-wrap gap-3">
-          <a href="#hangul" className="rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white">
-            Hangul
-          </a>
+          <a href="#hangul" className="rounded-full bg-[#17243
           <a href="#kosakata" className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold">
             Kosakata
           </a>
@@ -206,7 +189,9 @@ const toggleFavorite = (fileId: string) => {
           </a>
         </div>
 
-        <div id="hangul" className="mt-12">
+        <a href="#hangul" className="rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white">
+  Hangul
+</a>
           <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
             Materi Dasar
           </p>
@@ -270,33 +255,7 @@ const toggleFavorite = (fileId: string) => {
           </div>
         </div>
 
-        <div id="kosakata" className="mt-16 rounded-2xl bg-[#e9e5d9] p-7">
-          <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
-            Vocabulary
-          </p>
-          <h2 className="mt-2 text-2xl font-bold">Kosakata Korea</h2>
-          <p className="mt-3 text-gray-700">
-            Pelajari kosakata Korea beserta artinya.
-          </p>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-            {vocabulary.map((item, index) => (
-              <div key={index} className="rounded-xl bg-white p-5 shadow-sm">
-                <p className="text-sm font-semibold text-yellow-700">{item.category}</p>
-                <h3 className="mt-3 text-2xl font-bold">{item.korean}</h3>
-                <p className="mt-2 text-gray-600">{item.meaning}</p>
-                <button
-                  onClick={() => speakLetter(item.korean)}
-                  className="mt-4 rounded-full bg-[#17243a] px-5 py-2 text-sm font-semibold text-white"
-                >
-                  🔊 Dengarkan
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div id="textbook" className="mt-16">
+          <div id="textbook" className="mt-16">
           <div className="rounded-3xl bg-[#17243a] p-8 text-white md:p-10">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-400">
               GAPJAGI Digital Library
