@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const vowels = [
   { letter: "ㅏ", sound: "a", name: "A" },
@@ -92,10 +92,49 @@ export default function BelajarKoreaPage() {
   const [category, setCategory] = useState("vowels");
   const [materialCategory, setMaterialCategory] = useState("Semua");
   const [searchMaterial, setSearchMaterial] = useState("");
+const [favorites, setFavorites] = useState<string[]>([]);
+const [favoritesLoaded, setFavoritesLoaded] = useState(false);
+const [showFavorites, setShowFavorites] = useState(false);
 
+useEffect(() => {
+  const saved = localStorage.getItem("gapjagi-favorites");
+
+  if (saved) {
+    setFavorites(JSON.parse(saved));
+  }
+
+  setFavoritesLoaded(true);
+}, []);
+
+useEffect(() => {
+  if (favoritesLoaded) {
+    localStorage.setItem("gapjagi-favorites", JSON.stringify(favorites));
+  }
+}, [favorites, favoritesLoaded]);
+
+const toggleFavorite = (fileId: string) => {
+  setFavorites((current) =>
+    current.includes(fileId)
+      ? current.filter((id) => id !== fileId)
+      : [...current, fileId]
+  );
+};
   const letters = category === "vowels" ? vowels : consonants;
 
   const filteredMaterials = materials.filter((item) => {
+  const matchesCategory =
+    materialCategory === "Semua" ||
+    item.category === materialCategory;
+
+  const matchesSearch =
+    item.title.toLowerCase().includes(searchMaterial.toLowerCase()) ||
+    item.subtitle.toLowerCase().includes(searchMaterial.toLowerCase());
+
+  const matchesFavorite =
+    !showFavorites || favorites.includes(item.fileId);
+
+  return matchesCategory && matchesSearch && matchesFavorite;
+});
     const matchesCategory =
       materialCategory === "Semua" ||
       item.category === materialCategory;
@@ -311,7 +350,29 @@ export default function BelajarKoreaPage() {
               className="w-full rounded-2xl border border-gray-200 bg-white px-5 py-4 text-sm outline-none transition focus:border-yellow-600"
             />
           </div>
+<div className="mb-5 flex flex-wrap gap-2">
+  <button
+    onClick={() => setShowFavorites(false)}
+    className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
+      !showFavorites
+        ? "bg-[#17243a] text-white"
+        : "border border-gray-200 bg-white text-[#17243a]"
+    }`}
+  >
+    Semua Materi
+  </button>
 
+  <button
+    onClick={() => setShowFavorites(true)}
+    className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
+      showFavorites
+        ? "bg-yellow-600 text-white"
+        : "border border-gray-200 bg-white text-[#17243a]"
+    }`}
+  >
+    ★ Favorit ({favorites.length})
+  </button>
+</div>
           <div className="mt-5 flex flex-wrap gap-2">
             {categories.map((item) => (
               <button
@@ -346,6 +407,16 @@ export default function BelajarKoreaPage() {
                   <span className="rounded-lg bg-[#17243a] px-3 py-1.5 text-xs font-bold text-white">
                     PDF
                   </span>
+                  <button
+  onClick={() => toggleFavorite(item.fileId)}
+  className={`rounded-full px-4 py-2 text-sm font-semibold ${
+    favorites.includes(item.fileId)
+      ? "bg-yellow-100 text-yellow-800"
+      : "border border-gray-200 bg-white text-gray-600"
+  }`}
+>
+  {favorites.includes(item.fileId) ? "★ Favorit" : "☆ Favorit"}
+</button>
                 </div>
 
                 <div className="p-6">
