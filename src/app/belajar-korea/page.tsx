@@ -335,27 +335,21 @@ const toggleFavorite = (fileId: string) => {
     ★ Favorit ({favorites.length})
   </button>
 </div>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {categories.map((item) => (
-              <button
-                key={item}
-                onClick={() => setMaterialCategory(item)}
-                className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
-                  materialCategory === item
-                    ? "bg-[#17243a] text-white"
-                    : "border border-gray-200 bg-white text-[#17243a] hover:border-yellow-600"
-                }`}
-              >
-                {item}
-                {item !== "Semua" && (
-                  <span className="ml-2 opacity-70">
-                    {materials.filter((m) => m.category === item).length}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
+          <div className="mt-5 flex flex-wrap gap-3">
+  <a
+    href="#hangul"
+    className="rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white"
+  >
+    Hangul
+  </a>
 
+  <a
+    href="#textbook"
+    className="rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-[#17243a]"
+  >
+    Perpustakaan Digital
+  </a>
+</div>
           <div className="mt-7 grid gap-5 sm:grid-cols-2">
             {filteredMaterials.map((item) => (
               <article
