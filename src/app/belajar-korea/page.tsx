@@ -73,8 +73,22 @@ const materials = [
     title: "정월대보름",
     subtitle: "Materi tentang perayaan Jeongwol Daeboreum.",
     fileId: "1MnHizzGcbrfuhmsNxLlfRImeVGR-IBLu",
-    category: "Tradisi Korea",
+        category: "Tradisi Korea",
     number: "4"
+  },
+  {
+    title: "Textbook Bahasa Korea 1",
+    subtitle: "Buku standar bahasa Korea EPS-TOPIK jilid pertama.",
+    fileId: "1uz0iPTsY7ymCK_5oTb5EhwUrb8y9PSXA",
+    category: "Bahasa Korea",
+    number: "5"
+  },
+  {
+    title: "Textbook Bahasa Korea 2",
+    subtitle: "Buku standar bahasa Korea EPS-TOPIK jilid kedua.",
+    fileId: "1lOyIbHlw-Y0Dy5G_GlyavPM2XXkGnUPt",
+    category: "Bahasa Korea",
+    number: "6"
   }
 ];
 
