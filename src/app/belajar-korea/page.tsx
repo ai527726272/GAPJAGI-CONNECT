@@ -74,7 +74,21 @@ const materials = [
     fileId: "1lOyIbHlw-Y0Dy5G_GlyavPM2XXkGnUPt",
     category: "Bahasa Korea",
     number: "6"
-  }
+  }, 
+  {
+    title: "BUKU PERSAMAAN DAN LAWAN KATA YANG BERHUBUNGAN",
+    subtitle: "Materi kosakata bahasa Korea.",
+    fileId: "1Qb2EQ3Lu1TXe6dl3jTcLsef4Is7B1p48",
+    category: "Kosakata",
+    number: "7"
+  },
+  {
+    title: "Rangkuman Munhwa & Jongbo Bab 1-60",
+    subtitle: "Materi budaya Korea.",
+    fileId: "1M2U_N3jOH4V0KjQUpUTkNDQLd_rkcJHm",
+    category: "Budaya Korea",
+    number: "8"
+  },
 ];
 
 const categories = [
