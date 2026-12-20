@@ -56,7 +56,7 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden bg-[#fffdf7] text-stone-800">
 
       {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-yellow-100 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-yellow-200/60 bg-white/75 shadow-sm backdrop-blur-xl transition-all duration-500">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <div>
             <h1 className="text-xl font-bold tracking-wide">
