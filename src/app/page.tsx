@@ -146,11 +146,11 @@ export default function Home() {
           EXPLORE OUR SERVICES
         </p>
 
-        <h2 className="animate-fade-up mt-3 text-3xl font-bold">
-          Informasi dalam Satu Portal
-        </h2>
+        <h2 className="reveal-on-scroll mt-3 text-3xl font-bold">
+  Informasi dalam Satu Portal
+</h2>
 
-        <p className="mt-3 max-w-xl text-sm leading-7 text-stone-500">
+        <p className="reveal-on-scroll mt-3 max-w-xl text-sm leading-7 text-stone-500">
           Temukan berbagai informasi dan layanan
           untuk mempersiapkan perjalananmu ke Korea Selatan.
         </p>
