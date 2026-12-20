@@ -29,10 +29,20 @@ const materials: Record<string, { title: string; fileId: string; category: strin
       fileId: "1uz0iPTsY7ymCK_5oTb5EhwUrb8y9PSXA",
       category: "Bahasa Korea"
     },
-    "6": {
+        "6": {
       title: "Textbook Bahasa Korea 2",
       fileId: "1lOyIbHlw-Y0Dy5G_GlyavPM2XXkGnUPt",
       category: "Bahasa Korea"
+    },
+    "7": {
+      title: "BUKU PERSAMAAN DAN LAWAN KATA YANG BERHUBUNGAN",
+      fileId: "1Qb2EQ3Lu1TXe6dl3jTcLsef4Is7B1p48",
+      category: "Kosakata"
+    },
+    "8": {
+      title: "Rangkuman Munhwa & Jongbo Bab 1-60",
+      fileId: "1M2U_N3jOH4V0KjQUpUTkNDQLd_rkcJHm",
+      category: "Budaya Korea"
     }
   };
 
