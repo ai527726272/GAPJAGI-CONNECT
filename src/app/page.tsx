@@ -81,7 +81,7 @@ export default function Home() {
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="interactive-button rounded-full bg-yellow-400 px-6 py-3 text-sm font-semibold text-stone-900 md:hidden"
+            className="interactive-button mt-9 inline-block rounded-full bg-stone-900 px-8 py-4 text-sm font-semibold text-white"
             aria-label="Buka menu navigasi"
           >
             {menuOpen ? "Tutup ✕" : "Menu ☰"}
