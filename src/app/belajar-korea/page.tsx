@@ -182,9 +182,6 @@ const toggleFavorite = (fileId: string) => {
 
 
 
-        <a href="#hangul" className="rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white">
-  Hangul
-</a>
           <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
             Materi Dasar
           </p>
