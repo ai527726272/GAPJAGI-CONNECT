@@ -109,8 +109,9 @@ export default function Home() {
         id="beranda"
         className="relative overflow-hidden bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-500 px-6 py-24 md:py-36"
       >
-        <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 animate-float rounded-full border border-white/30" />
-        <div className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 rounded-full border border-white/30" />
+        <div className="hero-decoration pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full border border-white/30" />
+
+<div className="hero-decoration-delayed pointer-events-none absolute -right-10 -top-10 h-72 w-72 rounded-full border border-white/30" />
         <div className="pointer-events-none absolute bottom-0 right-1/4 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-7xl">
