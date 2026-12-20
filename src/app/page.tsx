@@ -186,16 +186,16 @@ export default function Home() {
       {/* ABOUT */}
       <section id="tentang" className="bg-yellow-50 px-6 py-20">
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold tracking-[3px] text-yellow-700">
+          <p className="reveal-on-scroll text-xs font-bold tracking-[3px] text-yellow-700">
             ABOUT GAPJAGI CONNECT
           </p>
 
-          <h2 className="mt-4 max-w-2xl text-3xl font-bold">
+          <h2 className="reveal-on-scroll mt-4 max-w-2xl text-3xl font-bold">
             Menghubungkan Informasi,
             Membangun Masa Depan.
           </h2>
 
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-stone-600">
+          <p className="reveal-on-scroll mt-5 max-w-2xl text-sm leading-7 text-stone-600">
             GAPJAGI CONNECT hadir sebagai portal informasi
             dan edukasi Korea Selatan yang mudah diakses,
             informatif, dan terpercaya.
