@@ -161,7 +161,7 @@ export default function Home() {
               key={menu.number}
               href={menu.href}
               style={{ animationDelay: `${index * 120}ms` }}
-              className="interactive-card animate-fade-up group rounded-2xl border border-yellow-100 bg-white p-7 shadow-sm"
+              className="interactive-card reveal-on-scroll group rounded-2xl border border-yellow-100 bg-white p-7 shadow-sm"
             >
               <span className="text-sm font-bold text-yellow-600">
                 {menu.number}
