@@ -1,3 +1,4 @@
+@import "tailwindcss";
 :root {
   --primary: #eab308;
   --primary-dark: #ca8a04;
