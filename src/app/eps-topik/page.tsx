@@ -258,11 +258,11 @@ export default function EpsTopikPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-800">
-      <header className="bg-slate-950 px-5 py-6 text-white">
+    <main className="min-h-screen bg-[#fffdf7] text-stone-800">
+      <header className="sticky top-0 z-50 border-b border-yellow-200/60 bg-white/80 px-5 py-6 text-stone-900 shadow-sm backdrop-blur-xl transition-all duration-500">
         <div className="mx-auto flex max-w-5xl items-center justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-amber-400">
+            <p className="text-xs font-semibold tracking-[0.2em] text-yellow-600">
               GAPJAGI CONNECT
             </p>
             <h1 className="mt-1 text-xl font-bold">EPS-TOPIK Learning</h1>
