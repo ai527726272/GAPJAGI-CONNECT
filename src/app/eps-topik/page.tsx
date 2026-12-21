@@ -290,26 +290,27 @@ export default function EpsTopikPage() {
     Belajar, berlatih, dan evaluasi kemampuan bahasa Korea.
   </p>
 </section>
+<div className="mb-5 grid grid-cols-2 gap-3">
+  <div className="interactive-card rounded-2xl border border-yellow-100 bg-white p-5 shadow-sm">
+    <p className="text-xs text-slate-500">Total latihan selesai</p>
+    <p className="mt-1 text-2xl font-bold text-yellow-700">
+      {results.length}
+    </p>
+  </div>
 
-            <div className="mb-5 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-white p-4 shadow-sm">
-                <p className="text-xs text-slate-500">Total latihan selesai</p>
-                <p className="mt-1 text-2xl font-bold text-yellow-700">
-                  {results.length}
-                </p>
-              </div>
-              <div className="rounded-xl bg-white p-4 shadow-sm">
-                <p className="text-xs text-slate-500">Rata-rata nilai</p>
-                <p className="mt-1 text-2xl font-bold text-yellow-700">
-                    ? Math.round(
-                        results.reduce((sum, item) => sum + item.percentage, 0) /
-                          results.length
-                      )
-                    : 0}
-                  %
-                </p>
-              </div>
-            </div>
+  <div className="interactive-card rounded-2xl border border-yellow-100 bg-white p-5 shadow-sm">
+    <p className="text-xs text-slate-500">Rata-rata nilai</p>
+    <p className="mt-1 text-2xl font-bold text-yellow-700">
+      {results.length
+        ? Math.round(
+            results.reduce((sum, item) => sum + item.percentage, 0) /
+              results.length
+          )
+        : 0}
+      %
+    </p>
+  </div>
+</div>
 
             <div className="mb-4">
               <label className="mb-2 block text-sm font-semibold">
