@@ -279,27 +279,28 @@ export default function EpsTopikPage() {
       <div className="mx-auto max-w-5xl px-4 py-6">
         {view === "dashboard" && (
           <>
-            <section className="mb-6 rounded-2xl bg-gradient-to-r from-slate-900 to-blue-900 p-6 text-white">
-              <p className="text-sm text-blue-200">Pusat pembelajaran</p>
-              <h2 className="mt-2 text-2xl font-bold">
-                Persiapkan Ujian EPS-TOPIK
-              </h2>
-              <p className="mt-2 text-sm text-slate-200">
-                Belajar, berlatih, dan evaluasi kemampuan bahasa Korea.
-              </p>
-            </section>
+            <section className="animate-fade-up mb-6 overflow-hidden rounded-3xl border border-yellow-200 bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-500 p-6 text-stone-900 shadow-lg shadow-yellow-200/50">
+  <p className="text-sm font-semibold text-yellow-900">
+    Pusat Pembelajaran
+  </p>
+  <h2 className="mt-2 text-2xl font-extrabold">
+    Persiapkan Ujian EPS-TOPIK
+  </h2>
+  <p className="mt-2 text-sm text-stone-700">
+    Belajar, berlatih, dan evaluasi kemampuan bahasa Korea.
+  </p>
+</section>
 
             <div className="mb-5 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-white p-4 shadow-sm">
                 <p className="text-xs text-slate-500">Total latihan selesai</p>
-                <p className="mt-1 text-2xl font-bold text-blue-800">
+                <p className="mt-1 text-2xl font-bold text-yellow-700">
                   {results.length}
                 </p>
               </div>
               <div className="rounded-xl bg-white p-4 shadow-sm">
                 <p className="text-xs text-slate-500">Rata-rata nilai</p>
-                <p className="mt-1 text-2xl font-bold text-blue-800">
-                  {results.length
+                <p className="mt-1 text-2xl font-bold text-yellow-700">
                     ? Math.round(
                         results.reduce((sum, item) => sum + item.percentage, 0) /
                           results.length
@@ -662,7 +663,7 @@ export default function EpsTopikPage() {
                 <p className="text-xs text-slate-500">Jumlah latihan</p>
                 <p className="text-2xl font-bold">{results.length}</p>
               </div>
-              <div className="rounded-xl bg-white p-4 shadow-sm">
+              <div className="interactive-card rounded-2xl border border-yellow-100 bg-white p-5 shadow-sm">
                 <p className="text-xs text-slate-500">Rata-rata nilai</p>
                 <p className="text-2xl font-bold">
                   {results.length
