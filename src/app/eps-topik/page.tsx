@@ -363,13 +363,13 @@ export default function EpsTopikPage() {
               />
               <a
   href="/belajar-korea"
-  className="w-full rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:border-blue-400 hover:shadow-md"
+  className="interactive-card w-full rounded-2xl border border-yellow-100 bg-white p-5 text-left shadow-sm transition-all duration-300"
 >
   <div className="mb-3 text-3xl">📂</div>
-  <h3 className="font-bold text-slate-800">
+  <h3 className="font-bold text-stone-800">
     Perpustakaan Digital
   </h3>
-  <p className="mt-1 text-sm text-slate-500">
+  <p className="mt-1 text-sm text-stone-500">
     Akses rangkuman budaya, kosakata, dan materi PDF Korea.
   </p>
 </a>
