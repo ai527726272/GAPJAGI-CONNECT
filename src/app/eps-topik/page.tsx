@@ -446,7 +446,7 @@ export default function EpsTopikPage() {
                   />
                 </div>
 
-                <div className="rounded-2xl border bg-white p-5 shadow-sm">
+                className="rounded-2xl border border-yellow-100 bg-white p-5 shadow-sm transition-all duration-300"
                   <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-800">
                     {question.section === "reading"
                       ? "READING / MEMBACA"
