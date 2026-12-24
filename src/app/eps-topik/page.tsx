@@ -480,11 +480,11 @@ export default function EpsTopikPage() {
                               [key]: index,
                             }))
                           }
-                          className={`w-full rounded-xl border p-4 text-left ${
-                            chosen
-                              ? "border-blue-700 bg-blue-50 font-semibold"
-                              : "border-slate-200 bg-white"
-                          }`}
+                          className={`w-full rounded-xl border p-4 text-left transition-all duration-200 ${
+  chosen
+    ? "border-yellow-500 bg-yellow-50 font-semibold text-yellow-900 shadow-sm"
+    : "border-yellow-100 bg-white text-stone-700 hover:border-yellow-300 hover:bg-yellow-50/50"
+}`}
                         >
                           {String.fromCharCode(65 + index)}. {option}
                         </button>
