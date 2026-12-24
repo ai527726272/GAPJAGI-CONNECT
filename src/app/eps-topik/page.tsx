@@ -319,7 +319,7 @@ export default function EpsTopikPage() {
               <select
                 value={selectedPack}
                 onChange={(e) => setSelectedPack(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-300 bg-white p-3"
+                className="w-full rounded-xl border border-yellow-200 bg-white p-3 text-stone-800 shadow-sm outline-none transition-all duration-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100"
               >
                 {examPacks.map((item) => (
                   <option key={item.id} value={item.id}>
@@ -424,22 +424,22 @@ export default function EpsTopikPage() {
 
             {!finished ? (
               <>
-                <div className="mb-4 flex items-center justify-between rounded-xl bg-slate-900 p-4 text-white">
+                <div className="mb-4 flex items-center justify-between rounded-xl border border-yellow-200 bg-gradient-to-r from-yellow-300 to-amber-400 p-4 text-stone-900 shadow-sm">
                   <div>
-                    <p className="text-xs text-slate-300">Waktu tersisa</p>
+                    <p className="text-xs text-yellow-900">Waktu tersisa</p>
                     <p className="text-2xl font-bold">{formatTime(seconds)}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-xs text-slate-300">Nomor soal</p>
+                    <p className="text-xs text-yellow-900">Nomor soal</p>
                     <p className="text-xl font-bold">
                       {current + 1}/{totalQuestions}
                     </p>
                   </div>
                 </div>
 
-                <div className="mb-4 h-2 overflow-hidden rounded-full bg-slate-200">
+                <div className="mb-4 h-2 overflow-hidden rounded-full bg-yellow-100">
                   <div
-                    className="h-full bg-blue-700"
+                    className="h-full rounded-full bg-gradient-to-r from-yellow-400 to-amber-500 transition-all duration-500"    
                     style={{
                       width: `${((current + 1) / totalQuestions) * 100}%`,
                     }}
@@ -447,7 +447,7 @@ export default function EpsTopikPage() {
                 </div>
 
                 <div className="rounded-2xl border bg-white p-5 shadow-sm">
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
+                  <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-800">
                     {question.section === "reading"
                       ? "READING / MEMBACA"
                       : "LISTENING / MENDENGARKAN"}
