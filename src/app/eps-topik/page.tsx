@@ -329,7 +329,10 @@ export default function EpsTopikPage() {
               </select>
             </div>
 
-            <h2 className="mb-3 text-lg font-bold">Menu Pembelajaran</h2>
+            <h2 className="animate-fade-up mb-4 text-xl font-extrabold tracking-tight text-stone-800">
+  Menu Pembelajaran
+  <span className="mt-2 block h-1 w-16 rounded-full bg-yellow-400"></span>
+</h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <MenuButton
                 target="simulation"
