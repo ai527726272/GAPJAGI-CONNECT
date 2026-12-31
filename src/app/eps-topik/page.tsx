@@ -541,6 +541,68 @@ export default function EpsTopikPage() {
                 >
                   Kembali ke Dashboard
                 </button>
+                
+<div className="mt-8 border-t border-yellow-100 pt-6 text-left">
+  <h3 className="mb-4 text-xl font-bold text-stone-800">
+    📋 Koreksi dan Pembahasan
+  </h3>
+
+  <div className="space-y-4">
+    {allQuestions.map((q, index) => {
+      const key = `${q.section}-${q.id}`;
+      const selected = answers[key];
+      const isCorrect = selected === q.answer;
+
+      return (
+        <article
+          key={key}
+          className="rounded-xl border border-yellow-100 bg-white p-4"
+        >
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h4 className="font-bold text-stone-800">
+              Soal {index + 1}
+            </h4>
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-bold ${
+                isCorrect
+                  ? "bg-green-100 text-green-700"
+                  : "bg-red-100 text-red-700"
+              }`}
+            >
+              {isCorrect ? "BENAR" : "SALAH"}
+            </span>
+          </div>
+
+          <p className="mb-3 text-sm font-semibold">
+            {q.question}
+          </p>
+
+          <p className="text-sm text-stone-600">
+            Jawaban kamu:{" "}
+            {selected === undefined
+              ? "Belum dijawab"
+              : `${String.fromCharCode(65 + selected)}. ${q.options[selected]}`}
+          </p>
+
+          <p className="mt-1 text-sm font-semibold text-green-700">
+            Kunci jawaban:{" "}
+            {String.fromCharCode(65 + q.answer)}. {q.options[q.answer]}
+          </p>
+
+          <div className="mt-3 rounded-lg bg-yellow-50 p-3">
+            <p className="text-xs font-bold text-yellow-800">
+              PEMBAHASAN
+            </p>
+            <p className="mt-1 text-sm text-stone-700">
+              {q.explanation || "Belum tersedia pembahasan untuk soal ini."}
+            </p>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</div>
+
               </div>
             )}
           </section>
