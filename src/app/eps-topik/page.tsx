@@ -563,11 +563,11 @@ export default function EpsTopikPage() {
               Soal {index + 1}
             </h4>
             <span
-              className={`rounded-full px-3 py-1 text-xs font-bold ${
-                isCorrect
-                  ? "bg-green-100 text-green-700"
-                  : "bg-red-100 text-red-700"
-              }`}
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm transition-all duration-300 ${
+  isCorrect
+    ? "border border-green-200 bg-green-50 text-green-700"
+    : "border border-red-200 bg-red-50 text-red-700"
+}`}
             >
               {isCorrect ? "BENAR" : "SALAH"}
             </span>
