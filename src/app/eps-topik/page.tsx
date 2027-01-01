@@ -597,7 +597,7 @@ export default function EpsTopikPage() {
             <p className="text-xs font-bold text-yellow-800">
               PEMBAHASAN
             </p>
-            <p className="mt-1 text-sm text-stone-700">
+            <p className="mt-3 rounded-xl border border-green-200 bg-green-50 p-3 text-sm font-semibold text-green-800">
               {q.explanation || "Belum tersedia pembahasan untuk soal ini."}
             </p>
           </div>
