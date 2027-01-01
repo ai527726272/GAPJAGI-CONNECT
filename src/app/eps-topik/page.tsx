@@ -512,7 +512,7 @@ export default function EpsTopikPage() {
                 </div>
               </>
             ) : (
-              <div className="rounded-2xl bg-white p-6 text-center shadow-sm">
+            <div className="rounded-3xl border border-yellow-200 bg-gradient-to-br from-white via-yellow-50 to-amber-100 p-7 text-center shadow-lg shadow-yellow-100/60 transition-all duration-500">
                 <div className="text-4xl">🏆</div>
                 <h3 className="mt-3 text-xl font-bold">Ujian Selesai</h3>
                 <p className="mt-2 text-slate-500">Hasil simulasi kamu</p>
@@ -559,8 +559,16 @@ export default function EpsTopikPage() {
           className="group rounded-2xl border border-yellow-200/70 bg-gradient-to-br from-white to-yellow-50/40 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-yellow-300 hover:shadow-md"
         >
           <div className="mb-3 flex items-center justify-between gap-2">
-            <h4 className="font-bold text-stone-800">
-              Soal {index + 1}
+            <div>
+  <h4 className="font-bold text-stone-800">
+    Soal {index + 1}
+  </h4>
+  <p className="mt-1 text-xs font-semibold tracking-wide text-yellow-700">
+    {q.section === "reading"
+      ? "READING / MEMBACA"
+      : "LISTENING / MENDENGARKAN"}
+  </p>
+</div>
             </h4>
             <span
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm transition-all duration-300 ${
