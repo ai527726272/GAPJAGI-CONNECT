@@ -268,11 +268,12 @@ export default function EpsTopikPage() {
             <h1 className="mt-1 text-xl font-bold">EPS-TOPIK Learning</h1>
           </div>
           <button
-            onClick={goHome}
-            className="rounded-lg border border-slate-600 px-3 py-2 text-sm"
-          >
-            Beranda
-          </button>
+            <a
+  href="/"
+  className="rounded-xl border border-yellow-300 bg-yellow-400 px-4 py-2 text-sm font-semibold text-stone-900 shadow-sm transition-all duration-300 hover:bg-yellow-500 hover:shadow-md"
+>
+  Beranda
+</a>
         </div>
       </header>
 
