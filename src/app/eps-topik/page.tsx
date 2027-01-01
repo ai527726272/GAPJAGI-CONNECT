@@ -569,8 +569,7 @@ export default function EpsTopikPage() {
       : "LISTENING / MENDENGARKAN"}
   </p>
 </div>
-            </h4>
-            <span
+<span
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold shadow-sm transition-all duration-300 ${
   isCorrect
     ? "border border-green-200 bg-green-50 text-green-700"
