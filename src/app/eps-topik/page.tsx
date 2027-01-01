@@ -341,12 +341,6 @@ export default function EpsTopikPage() {
                 description="40 soal Reading dan Listening dalam 50 menit."
               />
               <MenuButton
-                target="grammar"
-                icon="📚"
-                title="Tata Bahasa Korea"
-                description="Pelajari pola kalimat dan contoh penggunaannya."
-              />
-              <MenuButton
                 target="reading"
                 icon="📖"
                 title="Latihan Membaca"
