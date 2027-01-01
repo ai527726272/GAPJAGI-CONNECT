@@ -556,7 +556,7 @@ export default function EpsTopikPage() {
       return (
         <article
           key={key}
-          className="rounded-xl border border-yellow-100 bg-white p-4"
+          className="group rounded-2xl border border-yellow-200/70 bg-gradient-to-br from-white to-yellow-50/40 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-yellow-300 hover:shadow-md"
         >
           <div className="mb-3 flex items-center justify-between gap-2">
             <h4 className="font-bold text-stone-800">
