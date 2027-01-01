@@ -577,17 +577,12 @@ export default function EpsTopikPage() {
             {q.question}
           </p>
 
-          <p className="mt-3 rounded-xl border border-stone-200 bg-stone-50 p-3 text-sm text-stone-700">
+         <p className="mt-3 rounded-xl border border-stone-200 bg-stone-50 p-3 text-sm text-stone-700">
   <span className="font-semibold">Jawaban kamu:</span>{" "}
   {selected === undefined
     ? "Belum dijawab"
     : `${String.fromCharCode(65 + selected)}. ${q.options[selected]}`}
 </p>
-            {selected === undefined
-              ? "Belum dijawab"
-              : `${String.fromCharCode(65 + selected)}. ${q.options[selected]}`}
-          </p>
-
           <p className="mt-1 text-sm font-semibold text-green-700">
             Kunci jawaban:{" "}
             {String.fromCharCode(65 + q.answer)}. {q.options[q.answer]}
