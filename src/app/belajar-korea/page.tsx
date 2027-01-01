@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -58,7 +59,7 @@ const materials = [
     title: "정월대보름",
     subtitle: "Materi tentang perayaan Jeongwol Daeboreum.",
     fileId: "1MnHizzGcbrfuhmsNxLlfRImeVGR-IBLu",
-        category: "Tradisi Korea",
+    category: "Tradisi Korea",
     number: "4"
   },
   {
@@ -74,7 +75,7 @@ const materials = [
     fileId: "1lOyIbHlw-Y0Dy5G_GlyavPM2XXkGnUPt",
     category: "Bahasa Korea",
     number: "6"
-  }, 
+  },
   {
     title: "BUKU PERSAMAAN DAN LAWAN KATA YANG BERHUBUNGAN",
     subtitle: "Materi kosakata bahasa Korea.",
@@ -90,19 +91,19 @@ const materials = [
     number: "8"
   },
   {
-  title: "Tata Bahasa Korea 1",
-  subtitle: "Materi pembelajaran tata bahasa Korea untuk memahami pola kalimat dan penggunaannya.",
-  fileId: "1mU1s0nfCKPROoammwJT9UgZBmmf9bFkr",
-  category: "Bahasa Korea",
-  number: "9"
-},
-{
-  title: "Tata Bahasa Korea 2",
-  subtitle: "Lanjutan materi tata bahasa Korea untuk memperdalam pemahaman pola kalimat.",
-  fileId: "1choOCNGVrFjsYBagbxDEXNI5UG7Smeta",
-  category: "Bahasa Korea",
-  number: "10"
-},
+    title: "Tata Bahasa Korea 1",
+    subtitle: "Materi pembelajaran tata bahasa Korea untuk memahami pola kalimat dan penggunaannya.",
+    fileId: "1mU1s0nfCKPROoammwJT9UgZBmmf9bFkr",
+    category: "Bahasa Korea",
+    number: "9"
+  },
+  {
+    title: "Tata Bahasa Korea 2",
+    subtitle: "Lanjutan materi tata bahasa Korea untuk memperdalam pemahaman pola kalimat.",
+    fileId: "1choOCNGVrFjsYBagbxDEXNI5UG7Smeta",
+    category: "Bahasa Korea",
+    number: "10"
+  }
 ];
 
 const categories = [
@@ -119,49 +120,55 @@ export default function BelajarKoreaPage() {
   const [category, setCategory] = useState("vowels");
   const [materialCategory, setMaterialCategory] = useState("Semua");
   const [searchMaterial, setSearchMaterial] = useState("");
-const [favorites, setFavorites] = useState<string[]>([]);
-const [favoritesLoaded, setFavoritesLoaded] = useState(false);
-const [showFavorites, setShowFavorites] = useState(false);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [favoritesLoaded, setFavoritesLoaded] = useState(false);
+  const [showFavorites, setShowFavorites] = useState(false);
 
-useEffect(() => {
-  const saved = localStorage.getItem("gapjagi-favorites");
+  useEffect(() => {
+    const saved = localStorage.getItem("gapjagi-favorites");
 
-  if (saved) {
-    setFavorites(JSON.parse(saved));
-  }
+    if (saved) {
+      try {
+        setFavorites(JSON.parse(saved));
+      } catch {
+        setFavorites([]);
+      }
+    }
 
-  setFavoritesLoaded(true);
-}, []);
+    setFavoritesLoaded(true);
+  }, []);
 
-useEffect(() => {
-  if (favoritesLoaded) {
-    localStorage.setItem("gapjagi-favorites", JSON.stringify(favorites));
-  }
-}, [favorites, favoritesLoaded]);
+  useEffect(() => {
+    if (favoritesLoaded) {
+      localStorage.setItem("gapjagi-favorites", JSON.stringify(favorites));
+    }
+  }, [favorites, favoritesLoaded]);
 
-const toggleFavorite = (fileId: string) => {
-  setFavorites((current) =>
-    current.includes(fileId)
-      ? current.filter((id) => id !== fileId)
-      : [...current, fileId]
-  );
-};
+  const toggleFavorite = (fileId: string) => {
+    setFavorites((current) =>
+      current.includes(fileId)
+        ? current.filter((id) => id !== fileId)
+        : [...current, fileId]
+    );
+  };
+
   const letters = category === "vowels" ? vowels : consonants;
 
   const filteredMaterials = materials.filter((item) => {
-  const matchesCategory =
-    materialCategory === "Semua" ||
-    item.category === materialCategory;
+    const matchesCategory =
+      materialCategory === "Semua" ||
+      item.category === materialCategory;
 
-  const matchesSearch =
-    item.title.toLowerCase().includes(searchMaterial.toLowerCase()) ||
-    item.subtitle.toLowerCase().includes(searchMaterial.toLowerCase());
+    const matchesSearch =
+      item.title.toLowerCase().includes(searchMaterial.toLowerCase()) ||
+      item.subtitle.toLowerCase().includes(searchMaterial.toLowerCase());
 
-  const matchesFavorite =
-    !showFavorites || favorites.includes(item.fileId);
+    const matchesFavorite =
+      !showFavorites || favorites.includes(item.fileId);
 
-  return matchesCategory && matchesSearch && matchesFavorite;
-});
+    return matchesCategory && matchesSearch && matchesFavorite;
+  });
+
   const speakLetter = (letter: string) => {
     if (!("speechSynthesis" in window)) {
       alert("Browser tidak mendukung fitur suara.");
@@ -178,27 +185,36 @@ const toggleFavorite = (fileId: string) => {
   };
 
   return (
-    <main className="min-h-screen bg-[#f6f5f1] text-[#17243a]">
-      <header className="border-b border-gray-200 bg-white">
+    <main className="min-h-screen bg-[#fffdf7] text-stone-800">
+      <header className="sticky top-0 z-30 border-b border-yellow-100 bg-white/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <h1 className="text-xl font-bold tracking-tight">
+          <h1 className="text-xl font-bold tracking-tight text-stone-900">
             GAPJAGI <span className="text-yellow-600">CONNECT</span>
           </h1>
-          <a href="/" className="rounded-full border border-gray-300 px-5 py-2 text-sm font-semibold">
+
+          <a
+            href="/"
+            className="interactive-button rounded-full border border-yellow-300 bg-yellow-50 px-5 py-2 text-sm font-semibold text-yellow-800 hover:bg-yellow-100"
+          >
             Beranda
           </a>
         </div>
       </header>
 
-      <section className="bg-[#17243a] px-6 py-16 text-white">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-yellow-400">
+      <section className="relative overflow-hidden bg-gradient-to-br from-yellow-300 via-amber-200 to-yellow-100 px-6 py-16 text-stone-900">
+        <div className="hero-decoration pointer-events-none absolute -right-12 -top-16 h-64 w-64 rounded-full bg-white/30 blur-2xl" />
+        <div className="hero-decoration-delayed pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl" />
+
+        <div className="relative mx-auto max-w-6xl animate-fade-up">
+          <p className="text-sm font-bold uppercase tracking-[0.25em] text-yellow-900">
             Korean Learning Center
           </p>
+
           <h2 className="mt-4 text-4xl font-bold md:text-5xl">
             Belajar Hangul (한글)
           </h2>
-          <p className="mt-5 max-w-2xl leading-7 text-gray-300">
+
+          <p className="mt-5 max-w-2xl leading-7 text-stone-700">
             Pelajari bahasa dan budaya Korea melalui materi interaktif
             serta koleksi dokumen pembelajaran.
           </p>
@@ -206,100 +222,133 @@ const toggleFavorite = (fileId: string) => {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-12">
-        <h2 className="text-2xl font-bold">Pilih Materi</h2>
+        <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
+          Materi Dasar
+        </p>
 
+        <h2 className="mt-2 text-3xl font-bold text-stone-900">
+          Kenali Huruf Hangul
+        </h2>
 
+        <div className="mt-6 flex flex-wrap gap-3">
+          <button
+            onClick={() => {
+              setCategory("vowels");
+              setSelected(vowels[0]);
+            }}
+            className={`interactive-button rounded-full px-6 py-3 font-semibold ${
+              category === "vowels"
+                ? "bg-yellow-500 text-stone-950 shadow-md shadow-yellow-200"
+                : "border border-yellow-200 bg-white text-stone-700 hover:bg-yellow-50"
+            }`}
+          >
+            Huruf Vokal
+          </button>
 
-          <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
-            Materi Dasar
+          <button
+            onClick={() => {
+              setCategory("consonants");
+              setSelected(consonants[0]);
+            }}
+            className={`interactive-button rounded-full px-6 py-3 font-semibold ${
+              category === "consonants"
+                ? "bg-yellow-500 text-stone-950 shadow-md shadow-yellow-200"
+                : "border border-yellow-200 bg-white text-stone-700 hover:bg-yellow-50"
+            }`}
+          >
+            Huruf Konsonan
+          </button>
+        </div>
+
+        <div className="mt-7 grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
+          {letters.map((item) => (
+            <button
+              key={item.letter}
+              onClick={() => setSelected(item)}
+              className={`interactive-card rounded-2xl border p-5 text-center ${
+                selected.letter === item.letter
+                  ? "border-yellow-500 bg-yellow-100 shadow-md shadow-yellow-100"
+                  : "border-yellow-100 bg-white hover:border-yellow-400 hover:bg-yellow-50"
+              }`}
+            >
+              <span className="block text-4xl font-bold text-stone-900">
+                {item.letter}
+              </span>
+
+              <span className="mt-2 block text-sm text-stone-500">
+                {item.sound}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8 rounded-3xl border border-yellow-100 bg-white p-8 text-center shadow-sm">
+          <p className="text-sm font-semibold uppercase tracking-widest text-yellow-700">
+            Huruf yang dipilih
           </p>
-          <h2 className="mt-2 text-3xl font-bold">Kenali Huruf Hangul</h2>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              onClick={() => {
-                setCategory("vowels");
-                setSelected(vowels[0]);
-              }}
-              className={`rounded-full px-6 py-3 font-semibold ${
-                category === "vowels" ? "bg-[#17243a] text-white" : "border border-gray-300 bg-white"
-              }`}
-            >
-              Huruf Vokal
-            </button>
-            <button
-              onClick={() => {
-                setCategory("consonants");
-                setSelected(consonants[0]);
-              }}
-              className={`rounded-full px-6 py-3 font-semibold ${
-                category === "consonants" ? "bg-[#17243a] text-white" : "border border-gray-300 bg-white"
-              }`}
-            >
-              Huruf Konsonan
-            </button>
-          </div>
+          <p className="mt-4 text-8xl font-bold text-stone-900">
+            {selected.letter}
+          </p>
 
-          <div className="mt-7 grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
-            {letters.map((item) => (
-              <button
-                key={item.letter}
-                onClick={() => setSelected(item)}
-                className={`rounded-2xl border p-5 text-center transition ${
-                  selected.letter === item.letter
-                    ? "border-yellow-600 bg-yellow-50"
-                    : "border-gray-200 bg-white hover:border-yellow-500"
-                }`}
-              >
-                <span className="block text-4xl font-bold">{item.letter}</span>
-                <span className="mt-2 block text-sm text-gray-500">{item.sound}</span>
-              </button>
-            ))}
-          </div>
+          <h3 className="mt-4 text-2xl font-bold text-stone-900">
+            {selected.name}
+          </h3>
 
-          <div className="mt-8 rounded-2xl bg-white p-8 text-center shadow-sm">
-            <p className="text-sm font-semibold uppercase tracking-widest text-yellow-700">
-              Huruf yang dipilih
-            </p>
-            <p className="mt-4 text-8xl font-bold">{selected.letter}</p>
-            <h3 className="mt-4 text-2xl font-bold">{selected.name}</h3>
-            <p className="mt-2 text-lg text-gray-600">Cara baca: {selected.sound}</p>
-            <button
-              onClick={() => speakLetter(selected.letter)}
-              className="mt-6 rounded-full bg-[#17243a] px-7 py-3 font-semibold text-white"
-            >
-              🔊 Dengarkan Suara
-            </button>
-          </div>
-              <div id="textbook" className="mt-16">
-        <div className="rounded-3xl bg-[#17243a] p-8 text-white md:p-10">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-400">
-              GAPJAGI Digital Library
-            </p>
-            <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-              Perpustakaan Digital
-            </h2>
-            <p className="mt-4 max-w-2xl leading-7 text-gray-300">
-              Pusat koleksi materi bahasa, budaya, dan kehidupan di Korea.
-              Temukan dokumen pembelajaran dalam satu tempat.
-            </p>
+          <p className="mt-2 text-lg text-stone-600">
+            Cara baca: {selected.sound}
+          </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-              <div className="rounded-xl border border-white/15 bg-white/5 p-4">
-                <p className="text-3xl font-bold">{materials.length}</p>
-                <p className="mt-1 text-sm text-gray-300">Total Materi</p>
-              </div>
-              <div className="rounded-xl border border-white/15 bg-white/5 p-4">
-                <p className="text-3xl font-bold">PDF</p>
-                <p className="mt-1 text-sm text-gray-300">Format Dokumen</p>
-              </div>
-              <div className="rounded-xl border border-white/15 bg-white/5 p-4">
-                <p className="text-3xl font-bold">{categories.length - 1}</p>
-                <p className="mt-1 text-sm text-gray-300">Kategori</p>
-              </div>
-              <div className="rounded-xl border border-white/15 bg-white/5 p-4">
-                <p className="text-3xl font-bold">24/7</p>
-                <p className="mt-1 text-sm text-gray-300">Akses Materi</p>
+          <button
+            onClick={() => speakLetter(selected.letter)}
+            className="interactive-button mt-6 rounded-full bg-yellow-500 px-7 py-3 font-bold text-stone-950 shadow-md shadow-yellow-200 hover:bg-yellow-400"
+          >
+            🔊 Dengarkan Suara
+          </button>
+        </div>
+
+        <div id="textbook" className="mt-16 scroll-mt-24">
+          <div className="relative overflow-hidden rounded-3xl border border-yellow-200 bg-gradient-to-br from-yellow-100 via-amber-50 to-white p-8 shadow-sm md:p-10">
+            <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-yellow-200/50 blur-3xl" />
+
+            <div className="relative">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-800">
+                GAPJAGI Digital Library
+              </p>
+
+              <h2 className="mt-4 text-3xl font-bold text-stone-900 md:text-4xl">
+                Perpustakaan Digital
+              </h2>
+
+              <p className="mt-4 max-w-2xl leading-7 text-stone-600">
+                Pusat koleksi materi bahasa, budaya, dan kehidupan di Korea.
+                Temukan dokumen pembelajaran dalam satu tempat.
+              </p>
+
+              <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+                <div className="rounded-xl border border-yellow-200 bg-white/80 p-4">
+                  <p className="text-3xl font-bold text-yellow-700">
+                    {materials.length}
+                  </p>
+                  <p className="mt-1 text-sm text-stone-600">Total Materi</p>
+                </div>
+
+                <div className="rounded-xl border border-yellow-200 bg-white/80 p-4">
+                  <p className="text-3xl font-bold text-yellow-700">PDF</p>
+                  <p className="mt-1 text-sm text-stone-600">Format Dokumen</p>
+                </div>
+
+                <div className="rounded-xl border border-yellow-200 bg-white/80 p-4">
+                  <p className="text-3xl font-bold text-yellow-700">
+                    {categories.length - 1}
+                  </p>
+                  <p className="mt-1 text-sm text-stone-600">Kategori</p>
+                </div>
+
+                <div className="rounded-xl border border-yellow-200 bg-white/80 p-4">
+                  <p className="text-3xl font-bold text-yellow-700">24/7</p>
+                  <p className="mt-1 text-sm text-stone-600">Akses Materi</p>
+                </div>
               </div>
             </div>
           </div>
@@ -309,12 +358,17 @@ const toggleFavorite = (fileId: string) => {
               <p className="text-sm font-bold uppercase tracking-widest text-yellow-700">
                 Koleksi Pembelajaran
               </p>
-              <h2 className="mt-2 text-2xl font-bold">Jelajahi Materi</h2>
-              <p className="mt-2 text-sm text-gray-500">
+
+              <h2 className="mt-2 text-2xl font-bold text-stone-900">
+                Jelajahi Materi
+              </h2>
+
+              <p className="mt-2 text-sm text-stone-500">
                 Pilih dokumen yang ingin kamu pelajari.
               </p>
             </div>
-            <p className="text-sm font-semibold text-gray-500">
+
+            <p className="text-sm font-semibold text-stone-500">
               Menampilkan {filteredMaterials.length} dari {materials.length} materi
             </p>
           </div>
@@ -325,96 +379,107 @@ const toggleFavorite = (fileId: string) => {
               value={searchMaterial}
               onChange={(e) => setSearchMaterial(e.target.value)}
               placeholder="Cari judul materi..."
-              className="w-full rounded-2xl border border-gray-200 bg-white px-5 py-4 text-sm outline-none transition focus:border-yellow-600"
+              className="w-full rounded-2xl border border-yellow-200 bg-white px-5 py-4 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-100"
             />
           </div>
-<div className="mb-5 flex flex-wrap gap-2">
-  <button
-    onClick={() => setShowFavorites(false)}
-    className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
-      !showFavorites
-        ? "bg-[#17243a] text-white"
-        : "border border-gray-200 bg-white text-[#17243a]"
-    }`}
-  >
-    Semua Materi
-  </button>
 
-  <button
-    onClick={() => setShowFavorites(true)}
-    className={`rounded-full px-5 py-2.5 text-sm font-semibold ${
-      showFavorites
-        ? "bg-yellow-600 text-white"
-        : "border border-gray-200 bg-white text-[#17243a]"
-    }`}
-  >
-    ★ Favorit ({favorites.length})
-  </button>
-</div>
-          
+          <div className="mb-5 mt-5 flex flex-wrap gap-2">
+            <button
+              onClick={() => setShowFavorites(false)}
+              className={`interactive-button rounded-full px-5 py-2.5 text-sm font-semibold ${
+                !showFavorites
+                  ? "bg-yellow-500 text-stone-950"
+                  : "border border-yellow-200 bg-white text-stone-700 hover:bg-yellow-50"
+              }`}
+            >
+              Semua Materi
+            </button>
+
+            <button
+              onClick={() => setShowFavorites(true)}
+              className={`interactive-button rounded-full px-5 py-2.5 text-sm font-semibold ${
+                showFavorites
+                  ? "bg-yellow-500 text-stone-950"
+                  : "border border-yellow-200 bg-white text-stone-700 hover:bg-yellow-50"
+              }`}
+            >
+              ★ Favorit ({favorites.length})
+            </button>
+          </div>
+
+          <div className="mb-6 flex flex-wrap gap-2">
+            {categories.map((item) => (
+              <button
+                key={item}
+                onClick={() => setMaterialCategory(item)}
+                className={`interactive-button rounded-full px-4 py-2 text-xs font-semibold sm:text-sm ${
+                  materialCategory === item
+                    ? "bg-yellow-500 text-stone-950 shadow-sm"
+                    : "border border-yellow-200 bg-white text-stone-600 hover:bg-yellow-50"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
           <div className="mt-7 grid gap-5 sm:grid-cols-2">
             {filteredMaterials.map((item) => (
               <article
                 key={item.fileId}
-                className="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-yellow-500 hover:shadow-lg"
+                className="interactive-card group overflow-hidden rounded-2xl border border-yellow-100 bg-white shadow-sm hover:border-yellow-400"
               >
-                <div className="flex items-center justify-between border-b border-gray-100 bg-[#faf9f6] px-6 py-5">
-                  <span className="text-sm font-bold tracking-widest text-yellow-700">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-yellow-100 bg-yellow-50/80 px-6 py-5">
+                  <span className="text-sm font-bold tracking-widest text-yellow-800">
                     DOCUMENT {item.number}
                   </span>
-                  <span className="rounded-lg bg-[#17243a] px-3 py-1.5 text-xs font-bold text-white">
+
+                  <span className="rounded-lg bg-yellow-400 px-3 py-1.5 text-xs font-bold text-stone-900">
                     PDF
                   </span>
+
                   <button
-  onClick={() => toggleFavorite(item.fileId)}
-  className={`rounded-full px-4 py-2 text-sm font-semibold ${
-    favorites.includes(item.fileId)
-      ? "bg-yellow-100 text-yellow-800"
-      : "border border-gray-200 bg-white text-gray-600"
-  }`}
->
-  {favorites.includes(item.fileId) ? "★ Favorit" : "☆ Favorit"}
-</button>
+                    onClick={() => toggleFavorite(item.fileId)}
+                    className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                      favorites.includes(item.fileId)
+                        ? "bg-yellow-200 text-yellow-900"
+                        : "border border-yellow-200 bg-white text-stone-600 hover:bg-yellow-100"
+                    }`}
+                  >
+                    {favorites.includes(item.fileId)
+                      ? "★ Favorit"
+                      : "☆ Favorit"}
+                  </button>
                 </div>
 
                 <div className="p-6">
-                  <span className="rounded-full bg-yellow-50 px-3 py-1.5 text-xs font-bold text-yellow-800">
+                  <span className="rounded-full bg-yellow-100 px-3 py-1.5 text-xs font-bold text-yellow-800">
                     {item.category}
                   </span>
 
-                  <h3 className="mt-5 text-xl font-bold leading-snug text-[#17243a]">
+                  <h3 className="mt-5 text-xl font-bold leading-snug text-stone-900">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 min-h-12 text-sm leading-6 text-gray-500">
+                  <p className="mt-3 min-h-12 text-sm leading-6 text-stone-500">
                     {item.subtitle}
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
-  href={`/materi/${item.number}`}
-  target="_blank"
-  rel="noopener noreferrer"
-  style={{
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#17243a",
-    color: "#ffffff",
-    padding: "12px 22px",
-    borderRadius: "999px",
-    fontSize: "14px",
-    fontWeight: 700,
-    textDecoration: "none"
-  }}
->
-  Buka Materi ↗
-</a>
+                      href={`/materi/${item.number}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="interactive-button inline-flex items-center justify-center rounded-full bg-yellow-500 px-6 py-3 text-sm font-bold text-stone-950 shadow-sm hover:bg-yellow-400"
+                    >
+                      Buka Materi ↗
+                    </a>
+
                     <a
                       href={`https://drive.google.com/uc?export=download&id=${item.fileId}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-[#17243a] hover:border-yellow-600"
+                      className="interactive-button inline-flex items-center justify-center rounded-full border border-yellow-300 bg-white px-5 py-3 text-sm font-semibold text-stone-700 hover:bg-yellow-50"
                     >
                       ↓ Unduh PDF
                     </a>
@@ -425,33 +490,37 @@ const toggleFavorite = (fileId: string) => {
           </div>
 
           {filteredMaterials.length === 0 && (
-            <div className="mt-7 rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center">
-              <p className="text-lg font-bold">Materi tidak ditemukan</p>
-              <p className="mt-2 text-sm text-gray-500">
+            <div className="mt-7 rounded-2xl border border-dashed border-yellow-300 bg-white p-10 text-center">
+              <p className="text-lg font-bold text-stone-800">
+                Materi tidak ditemukan
+              </p>
+
+              <p className="mt-2 text-sm text-stone-500">
                 Coba gunakan kata kunci atau kategori lain.
               </p>
+
               <button
                 onClick={() => {
                   setSearchMaterial("");
                   setMaterialCategory("Semua");
+                  setShowFavorites(false);
                 }}
-                className="mt-5 rounded-full bg-[#17243a] px-5 py-3 text-sm font-semibold text-white"
+                className="interactive-button mt-5 rounded-full bg-yellow-500 px-5 py-3 text-sm font-bold text-stone-950 hover:bg-yellow-400"
               >
                 Reset Pencarian
               </button>
             </div>
           )}
 
-          <p className="mt-7 rounded-xl bg-[#e9e5d9] p-5 text-sm leading-6 text-gray-600">
+          <p className="mt-7 rounded-xl border border-yellow-200 bg-yellow-50 p-5 text-sm leading-6 text-stone-600">
             Catatan: Seluruh dokumen mengikuti pengaturan akses Google Drive.
             Pastikan file dapat diakses oleh siapa saja yang memiliki tautan.
           </p>
-         
         </div>
       </section>
 
-      <footer className="bg-[#17243a] px-6 py-8 text-center text-sm text-gray-300">
-        © 2026 GAPJAGI CONNECT. Belajar dan berkembang bersama.
+      <footer className="border-t border-yellow-200 bg-yellow-100 px-6 py-8 text-center text-sm text-stone-700">
+        © 2027 GAPJAGI CONNECT. Belajar dan berkembang bersama.
       </footer>
     </main>
   );
