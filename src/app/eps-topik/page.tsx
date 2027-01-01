@@ -577,8 +577,12 @@ export default function EpsTopikPage() {
             {q.question}
           </p>
 
-          <p className="text-sm text-stone-600">
-            Jawaban kamu:{" "}
+          <p className="mt-3 rounded-xl border border-stone-200 bg-stone-50 p-3 text-sm text-stone-700">
+  <span className="font-semibold">Jawaban kamu:</span>{" "}
+  {selected === undefined
+    ? "Belum dijawab"
+    : `${String.fromCharCode(65 + selected)}. ${q.options[selected]}`}
+</p>
             {selected === undefined
               ? "Belum dijawab"
               : `${String.fromCharCode(65 + selected)}. ${q.options[selected]}`}
