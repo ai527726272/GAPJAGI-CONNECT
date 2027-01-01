@@ -68,6 +68,47 @@ export default function Home() {
             <p className="mt-2 text-[9px] font-medium tracking-[1.5px] text-gray-400">
   Designed &amp; Developed by Alwi
 </p>
+            
+<div className="mt-3 flex items-center justify-center gap-4">
+  {/* TikTok */}
+  <a
+    href="https://www.tiktok.com/@gapjagi_?_r=1&_t=ZS-9CiSK2q719Q"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="TikTok GAPJAGI"
+    title="TikTok GAPJAGI"
+    className="text-stone-500 transition hover:scale-110 hover:text-black"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.11V2h-3.4v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 0 1 0-5.8c.3 0 .59.05.87.14v-3.48a6.3 6.3 0 1 0 5.43 6.24V8.7a8.2 8.2 0 0 0 4.8 1.54V6.85a4.8 4.8 0 0 1-1.03-.16z" />
+    </svg>
+  </a>
+
+  {/* WhatsApp */}
+  <a
+    href="https://chat.whatsapp.com/KzM4UpmqD4LBasan8i2suX?s=cl&p=a&iam=2"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Grup WhatsApp GAPJAGI"
+    title="Grup WhatsApp GAPJAGI"
+    className="text-stone-500 transition hover:scale-110 hover:text-green-600"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      className="h-5 w-5"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.55 0 .2 5.35.2 11.92c0 2.1.55 4.15 1.6 5.96L.1 24l6.27-1.64a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92a11.8 11.8 0 0 0-3.53-8.43ZM12.13 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.84 9.84 0 1 1 8.36 4.62Zm5.4-7.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.95 1.16-.18.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.75-.72 2-1.42.25-.7.25-1.3.18-1.42-.08-.12-.28-.2-.58-.35Z" />
+    </svg>
+  </a>
+</div>
+
           </div>
 
           <nav className="hidden gap-7 text-sm font-medium md:flex">
