@@ -65,6 +65,9 @@ export default function Home() {
             <p className="text-[10px] tracking-[3px] text-stone-500">
               CONNECT
             </p>
+            <p className="mt-2 text-[9px] font-medium tracking-[1.5px] text-gray-400">
+  Designed &amp; Developed by Alwi
+</p>
           </div>
 
           <nav className="hidden gap-7 text-sm font-medium md:flex">
