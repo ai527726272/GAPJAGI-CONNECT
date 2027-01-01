@@ -89,6 +89,20 @@ const materials = [
     category: "Budaya Korea",
     number: "8"
   },
+  {
+  title: "Tata Bahasa Korea 1",
+  subtitle: "Materi pembelajaran tata bahasa Korea untuk memahami pola kalimat dan penggunaannya.",
+  fileId: "1mU1s0nfCKPROoammwJT9UgZBmmf9bFkr",
+  category: "Bahasa Korea",
+  number: "9"
+},
+{
+  title: "Tata Bahasa Korea 2",
+  subtitle: "Lanjutan materi tata bahasa Korea untuk memperdalam pemahaman pola kalimat.",
+  fileId: "1choOCNGVrFjsYBagbxDEXNI5UG7Smeta",
+  category: "Bahasa Korea",
+  number: "10"
+},
 ];
 
 const categories = [
