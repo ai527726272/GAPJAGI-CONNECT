@@ -588,8 +588,8 @@ export default function EpsTopikPage() {
             {String.fromCharCode(65 + q.answer)}. {q.options[q.answer]}
           </p>
 
-          <div className="mt-3 rounded-lg bg-yellow-50 p-3">
-            <p className="text-xs font-bold text-yellow-800">
+          <div className="mt-3 rounded-2xl border border-yellow-200 bg-gradient-to-br from-yellow-50 to-amber-50 p-4 shadow-sm transition-all duration-300">
+            <p className="flex items-center gap-2 text-xs font-extrabold tracking-wider text-yellow-800">
               PEMBAHASAN
             </p>
             <p className="mt-3 rounded-xl border border-green-200 bg-green-50 p-3 text-sm font-semibold text-green-800">
