@@ -942,29 +942,341 @@ const listeningPack3: Question[] = [
   }
 ];
 
+const readingPack4: Question[] = [
+  {
+    id: 1,
+    question: "저는 매일 아침 7시에 아침을 먹습니다. 언제 아침을 먹습니까?",
+    options: ["6시", "7시", "8시", "9시"],
+    answer: 1,
+    explanation: "아침 7시에 berarti pukul 7 pagi."
+  },
+  {
+    id: 2,
+    question: "어머니는 부엌에서 음식을 만듭니다. 어디에서 음식을 만듭니까?",
+    options: ["거실", "화장실", "부엌", "방"],
+    answer: 2,
+    explanation: "부엌 berarti dapur."
+  },
+  {
+    id: 3,
+    question: "저는 돈을 찾으러 은행에 갑니다. 어디에 갑니까?",
+    options: ["은행", "병원", "학교", "우체국"],
+    answer: 0,
+    explanation: "은행 berarti bank."
+  },
+  {
+    id: 4,
+    question: "동생은 운동장에서 농구를 합니다. 무엇을 합니까?",
+    options: ["축구", "농구", "수영", "야구"],
+    answer: 1,
+    explanation: "농구 berarti bola basket."
+  },
+  {
+    id: 5,
+    question: "오늘은 어제보다 날씨가 따뜻합니다. 오늘 날씨가 어떻습니까?",
+    options: ["더 춥습니다", "더 따뜻합니다", "비가 옵니다", "눈이 옵니다"],
+    answer: 1,
+    explanation: "따뜻합니다 berarti hangat."
+  },
+  {
+    id: 6,
+    question: "저는 매일 지하철을 타고 학교에 갑니다. 무엇을 탑니까?",
+    options: ["버스", "택시", "지하철", "자전거"],
+    answer: 2,
+    explanation: "지하철 berarti kereta bawah tanah."
+  },
+  {
+    id: 7,
+    question: "시장에서 바나나 세 개를 샀습니다. 바나나를 몇 개 샀습니까?",
+    options: ["한 개", "두 개", "세 개", "네 개"],
+    answer: 2,
+    explanation: "세 개 berarti tiga buah."
+  },
+  {
+    id: 8,
+    question: "저는 피곤해서 일찍 잠을 잤습니다. 왜 일찍 잤습니까?",
+    options: ["배가 고파서", "피곤해서", "목이 말라서", "날씨가 좋아서"],
+    answer: 1,
+    explanation: "피곤하다 berarti lelah."
+  },
+  {
+    id: 9,
+    question: "병원에 가려면 이 길로 똑바로 가세요. 어떻게 가야 합니까?",
+    options: ["왼쪽으로 갑니다", "오른쪽으로 갑니다", "똑바로 갑니다", "뒤로 갑니다"],
+    answer: 2,
+    explanation: "똑바로 가다 berarti berjalan lurus."
+  },
+  {
+    id: 10,
+    question: "저는 겨울에 장갑과 목도리를 사용합니다. 언제 사용합니까?",
+    options: ["봄", "여름", "가을", "겨울"],
+    answer: 3,
+    explanation: "겨울 berarti musim dingin."
+  },
+  {
+    id: 11,
+    question: "식당에서 음식을 주문하려고 합니다. 무엇을 해야 합니까?",
+    options: ["주문합니다", "잠을 잡니다", "운동합니다", "책을 읽습니다"],
+    answer: 0,
+    explanation: "주문하다 berarti memesan."
+  },
+  {
+    id: 12,
+    question: "저는 매주 일요일에 빨래를 합니다. 무엇을 합니까?",
+    options: ["청소", "빨래", "요리", "운동"],
+    answer: 1,
+    explanation: "빨래하다 berarti mencuci pakaian."
+  },
+  {
+    id: 13,
+    question: "기차를 타려면 기차역에 가야 합니다. 어디에 가야 합니까?",
+    options: ["공항", "버스 정류장", "기차역", "시장"],
+    answer: 2,
+    explanation: "기차역 berarti stasiun kereta."
+  },
+  {
+    id: 14,
+    question: "저는 한국어를 잘하고 싶어서 매일 공부합니다. 왜 공부합니까?",
+    options: ["한국어를 잘하고 싶어서", "잠을 자고 싶어서", "여행을 싫어해서", "음식을 먹고 싶어서"],
+    answer: 0,
+    explanation: "잘하고 싶다 berarti ingin melakukan sesuatu dengan baik."
+  },
+  {
+    id: 15,
+    question: "이 가게는 오전 9시에 문을 열고 오후 8시에 닫습니다. 몇 시에 문을 엽니까?",
+    options: ["오전 7시", "오전 8시", "오전 9시", "오전 10시"],
+    answer: 2,
+    explanation: "오전 9시에 문을 엽니다 berarti buka pukul 9 pagi."
+  },
+  {
+    id: 16,
+    question: "공장에서 일할 때 장갑을 착용해야 합니다. 무엇을 착용해야 합니까?",
+    options: ["장갑", "목도리", "모자", "양말"],
+    answer: 0,
+    explanation: "장갑 berarti sarung tangan."
+  },
+  {
+    id: 17,
+    question: "저는 친구의 생일에 케이크를 선물했습니다. 무엇을 선물했습니까?",
+    options: ["꽃", "책", "케이크", "신발"],
+    answer: 2,
+    explanation: "케이크 berarti kue."
+  },
+  {
+    id: 18,
+    question: "한국에서는 식사하기 전에 손을 씻는 것이 좋습니다. 언제 손을 씻습니까?",
+    options: ["식사하기 전", "식사한 후", "잠을 잔 후", "퇴근한 후"],
+    answer: 0,
+    explanation: "식사하기 전 berarti sebelum makan."
+  },
+  {
+    id: 19,
+    question: "작업 중에 이상한 소리가 나면 기계를 멈추고 관리자에게 알려야 합니다. 누구에게 알려야 합니까?",
+    options: ["손님", "관리자", "친구", "학생"],
+    answer: 1,
+    explanation: "관리자 berarti pengelola atau penanggung jawab."
+  },
+  {
+    id: 20,
+    question: "공장에서는 작업장을 깨끗하게 청소해야 합니다. 무엇을 해야 합니까?",
+    options: ["작업장을 청소합니다", "음식을 만듭니다", "노래합니다", "운동합니다"],
+    answer: 0,
+    explanation: "작업장을 청소하다 berarti membersihkan tempat kerja."
+  }
+];
+
+const listeningPack4: Question[] = [
+  {
+    id: 1,
+    question: "몇 시에 아침을 먹습니까?",
+    audioText: "저는 매일 아침 일곱 시에 아침을 먹습니다.",
+    options: ["6시", "7시", "8시", "9시"],
+    answer: 1,
+    explanation: "일곱 시 berarti pukul 7."
+  },
+  {
+    id: 2,
+    question: "어디에서 음식을 만듭니까?",
+    audioText: "어머니는 부엌에서 음식을 만드십니다.",
+    options: ["거실", "화장실", "부엌", "방"],
+    answer: 2,
+    explanation: "부엌에서 berarti di dapur."
+  },
+  {
+    id: 3,
+    question: "어디에 갑니까?",
+    audioText: "저는 돈을 찾으러 은행에 갑니다.",
+    options: ["은행", "병원", "학교", "우체국"],
+    answer: 0,
+    explanation: "은행에 갑니다 berarti pergi ke bank."
+  },
+  {
+    id: 4,
+    question: "무엇을 합니까?",
+    audioText: "동생은 운동장에서 농구를 합니다.",
+    options: ["축구", "농구", "수영", "야구"],
+    answer: 1,
+    explanation: "농구를 합니다 berarti bermain bola basket."
+  },
+  {
+    id: 5,
+    question: "오늘 날씨가 어떻습니까?",
+    audioText: "오늘은 어제보다 날씨가 따뜻합니다.",
+    options: ["더 춥습니다", "더 따뜻합니다", "비가 옵니다", "눈이 옵니다"],
+    answer: 1,
+    explanation: "따뜻합니다 berarti hangat."
+  },
+  {
+    id: 6,
+    question: "무엇을 타고 학교에 갑니까?",
+    audioText: "저는 매일 지하철을 타고 학교에 갑니다.",
+    options: ["버스", "택시", "지하철", "자전거"],
+    answer: 2,
+    explanation: "지하철을 타다 berarti naik kereta bawah tanah."
+  },
+  {
+    id: 7,
+    question: "바나나를 몇 개 샀습니까?",
+    audioText: "시장에서 바나나 세 개를 샀습니다.",
+    options: ["한 개", "두 개", "세 개", "네 개"],
+    answer: 2,
+    explanation: "세 개 berarti tiga buah."
+  },
+  {
+    id: 8,
+    question: "왜 일찍 잤습니까?",
+    audioText: "오늘은 너무 피곤해서 일찍 잠을 잤습니다.",
+    options: ["배가 고파서", "피곤해서", "목이 말라서", "날씨가 좋아서"],
+    answer: 1,
+    explanation: "피곤해서 berarti karena lelah."
+  },
+  {
+    id: 9,
+    question: "어떻게 가야 합니까?",
+    audioText: "병원에 가려면 이 길로 똑바로 가세요.",
+    options: ["왼쪽으로 갑니다", "오른쪽으로 갑니다", "똑바로 갑니다", "뒤로 갑니다"],
+    answer: 2,
+    explanation: "똑바로 가세요 berarti silakan berjalan lurus."
+  },
+  {
+    id: 10,
+    question: "언제 장갑과 목도리를 사용합니까?",
+    audioText: "날씨가 추운 겨울에는 장갑과 목도리를 사용합니다.",
+    options: ["봄", "여름", "가을", "겨울"],
+    answer: 3,
+    explanation: "겨울에는 berarti pada musim dingin."
+  },
+  {
+    id: 11,
+    question: "식당에서 무엇을 합니까?",
+    audioText: "식당에서 음식을 주문합니다.",
+    options: ["주문합니다", "잠을 잡니다", "운동합니다", "책을 읽습니다"],
+    answer: 0,
+    explanation: "음식을 주문하다 berarti memesan makanan."
+  },
+  {
+    id: 12,
+    question: "매주 일요일에 무엇을 합니까?",
+    audioText: "저는 매주 일요일에 빨래를 합니다.",
+    options: ["청소", "빨래", "요리", "운동"],
+    answer: 1,
+    explanation: "빨래를 합니다 berarti mencuci pakaian."
+  },
+  {
+    id: 13,
+    question: "기차를 타려면 어디에 가야 합니까?",
+    audioText: "기차를 타려면 기차역에 가야 합니다.",
+    options: ["공항", "버스 정류장", "기차역", "시장"],
+    answer: 2,
+    explanation: "기차역에 가야 합니다 berarti harus pergi ke stasiun kereta."
+  },
+  {
+    id: 14,
+    question: "왜 매일 공부합니까?",
+    audioText: "한국어를 잘하고 싶어서 매일 공부합니다.",
+    options: ["한국어를 잘하고 싶어서", "잠을 자고 싶어서", "여행을 싫어해서", "음식을 먹고 싶어서"],
+    answer: 0,
+    explanation: "잘하고 싶어서 berarti karena ingin bisa melakukannya dengan baik."
+  },
+  {
+    id: 15,
+    question: "가게는 몇 시에 문을 엽니까?",
+    audioText: "이 가게는 오전 아홉 시에 문을 열고 오후 여덟 시에 닫습니다.",
+    options: ["오전 7시", "오전 8시", "오전 9시", "오전 10시"],
+    answer: 2,
+    explanation: "오전 아홉 시 berarti pukul 9 pagi."
+  },
+  {
+    id: 16,
+    question: "무엇을 착용해야 합니까?",
+    audioText: "공장에서 일할 때는 장갑을 착용해야 합니다.",
+    options: ["장갑", "목도리", "모자", "양말"],
+    answer: 0,
+    explanation: "장갑을 착용하다 berarti memakai sarung tangan."
+  },
+  {
+    id: 17,
+    question: "친구에게 무엇을 선물했습니까?",
+    audioText: "친구의 생일에 맛있는 케이크를 선물했습니다.",
+    options: ["꽃", "책", "케이크", "신발"],
+    answer: 2,
+    explanation: "케이크를 선물했습니다 berarti memberikan kue sebagai hadiah."
+  },
+  {
+    id: 18,
+    question: "언제 손을 씻는 것이 좋습니까?",
+    audioText: "식사하기 전에 손을 깨끗하게 씻으세요.",
+    options: ["식사하기 전", "식사한 후", "잠을 잔 후", "퇴근한 후"],
+    answer: 0,
+    explanation: "식사하기 전에 berarti sebelum makan."
+  },
+  {
+    id: 19,
+    question: "누구에게 알려야 합니까?",
+    audioText: "작업 중에 기계에서 이상한 소리가 나면 관리자에게 알려 주세요.",
+    options: ["손님", "관리자", "친구", "학생"],
+    answer: 1,
+    explanation: "관리자에게 알려 주세요 berarti beri tahu penanggung jawab."
+  },
+  {
+    id: 20,
+    question: "무엇을 해야 합니까?",
+    audioText: "작업이 끝나면 작업장을 깨끗하게 청소하세요.",
+    options: ["작업장을 청소합니다", "음식을 만듭니다", "노래합니다", "운동합니다"],
+    answer: 0,
+    explanation: "작업장을 청소하세요 berarti bersihkan tempat kerja."
+  }
+];
+
 export const examPacks: ExamPack[] = levels.map((level, index) => {
   const readingStart = index * 20;
   const listeningStart = index * 20;
 
-  const reading =
-    index === 1
-      ? readingPack2
-      : index === 2
-        ? readingPack3
+  
+const reading =
+  index === 1
+    ? readingPack2
+    : index === 2
+      ? readingPack3
+      : index === 3
+        ? readingPack4
         : readingQuestions.map((q) => ({
             ...q,
             id: q.id + readingStart,
           }));
 
-  const listening =
-    index === 1
-      ? listeningPack2
-      : index === 2
-        ? listeningPack3
+const listening =
+  index === 1
+    ? listeningPack2
+    : index === 2
+      ? listeningPack3
+      : index === 3
+        ? listeningPack4
         : listeningQuestions.map((q) => ({
             ...q,
             id: q.id + listeningStart,
           }));
+
 
   return {
     id: index + 1,
