@@ -1553,41 +1553,347 @@ const listeningPack5: Question[] = [
   }
 ];
 
+const readingPack6: Question[] = [
+  {
+    id: 1,
+    question: "공장에서 일하기 전에 작업 지시서를 먼저 확인해야 합니다. 무엇을 확인해야 합니까?",
+    options: ["작업 지시서", "점심 메뉴", "버스 시간", "날씨"],
+    answer: 0,
+    explanation: "Sebelum bekerja di pabrik, pekerja harus memeriksa instruksi kerja."
+  },
+  {
+    id: 2,
+    question: "기계가 갑자기 멈추면 어떻게 해야 합니까?",
+    options: ["관리자에게 보고합니다", "혼자서 고칩니다", "계속 사용합니다", "전원을 켭니다"],
+    answer: 0,
+    explanation: "Jika mesin tiba-tiba berhenti, laporkan kepada pengawas."
+  },
+  {
+    id: 3,
+    question: "저는 어제 동료와 함께 공장을 청소했습니다. 언제 청소했습니까?",
+    options: ["오늘", "내일", "어제", "모레"],
+    answer: 2,
+    explanation: "어제 berarti kemarin."
+  },
+  {
+    id: 4,
+    question: "작업 중에는 휴대전화를 사용하지 않는 것이 좋습니다. 왜 그렇습니까?",
+    options: ["안전에 위험할 수 있기 때문입니다", "전화 요금이 비싸기 때문입니다", "배터리가 없기 때문입니다", "화면이 작기 때문입니다"],
+    answer: 0,
+    explanation: "Menggunakan ponsel saat bekerja dapat membahayakan keselamatan."
+  },
+  {
+    id: 5,
+    question: "다음 중 올바른 작업복 착용 방법은 무엇입니까?",
+    options: ["단추를 잘 잠급니다", "소매를 길게 늘어뜨립니다", "신발 끈을 풀어 놓습니다", "보호 장비를 착용하지 않습니다"],
+    answer: 0,
+    explanation: "Pakaian kerja harus dikenakan dengan benar dan dikancingkan dengan baik."
+  },
+  {
+    id: 6,
+    question: "비가 많이 와서 도로가 미끄럽습니다. 운전할 때 어떻게 해야 합니까?",
+    options: ["속도를 줄입니다", "빨리 운전합니다", "급하게 방향을 바꿉니다", "앞차와 가까이 갑니다"],
+    answer: 0,
+    explanation: "Saat jalan licin karena hujan, pengemudi harus mengurangi kecepatan."
+  },
+  {
+    id: 7,
+    question: "한국에 온 지 6개월이 되었습니다. 얼마나 한국에 있었습니까?",
+    options: ["6개월", "1년", "2개월", "3년"],
+    answer: 0,
+    explanation: "6개월 berarti enam bulan."
+  },
+  {
+    id: 8,
+    question: "작업이 끝나면 사용한 도구를 제자리에 놓아야 합니다. 무엇을 해야 합니까?",
+    options: ["도구를 정리합니다", "도구를 버립니다", "도구를 숨깁니다", "도구를 빌려줍니다"],
+    answer: 0,
+    explanation: "Setelah bekerja, alat harus dikembalikan ke tempatnya."
+  },
+  {
+    id: 9,
+    question: "어제부터 이가 아파서 음식을 잘 먹지 못합니다. 어디에 가야 합니까?",
+    options: ["치과", "은행", "우체국", "도서관"],
+    answer: 0,
+    explanation: "치과 berarti dokter gigi atau klinik gigi."
+  },
+  {
+    id: 10,
+    question: "동료가 무거운 상자를 옮기고 있습니다. 무엇이라고 말하는 것이 좋습니까?",
+    options: ["제가 도와드릴까요?", "혼자 하세요", "빨리 가세요", "상자를 버리세요"],
+    answer: 0,
+    explanation: "제가 도와드릴까요? berarti Bolehkah saya membantu Anda?"
+  },
+  {
+    id: 11,
+    question: "오늘은 평소보다 일이 많아서 퇴근 시간이 늦어졌습니다. 왜 늦게 퇴근했습니까?",
+    options: ["일이 많아서", "일이 없어서", "휴가를 가서", "일찍 도착해서"],
+    answer: 0,
+    explanation: "Pekerjaan lebih banyak dari biasanya sehingga pulang terlambat."
+  },
+  {
+    id: 12,
+    question: "공장 안에서 화재가 발생하면 먼저 무엇을 해야 합니까?",
+    options: ["안전한 장소로 대피합니다", "물건을 정리합니다", "계속 작업합니다", "사진을 찍습니다"],
+    answer: 0,
+    explanation: "Jika terjadi kebakaran, segera evakuasi ke tempat aman dan ikuti prosedur darurat."
+  },
+  {
+    id: 13,
+    question: "저는 한국 음식을 먹어 본 적이 있습니다. 이 문장의 뜻은 무엇입니까?",
+    options: ["Saya pernah mencoba makanan Korea", "Saya belum makan makanan Korea", "Saya akan memasak makanan Korea", "Saya tidak suka makanan Korea"],
+    answer: 0,
+    explanation: "먹어 본 적이 있습니다 menyatakan pengalaman pernah melakukan sesuatu."
+  },
+  {
+    id: 14,
+    question: "월급을 받은 후에 생활비와 저축할 돈을 나누었습니다. 무엇을 했습니까?",
+    options: ["돈을 계획적으로 관리했습니다", "돈을 모두 사용했습니다", "돈을 빌렸습니다", "월급을 받지 않았습니다"],
+    answer: 0,
+    explanation: "Membagi uang untuk kebutuhan dan tabungan berarti mengelola keuangan dengan terencana."
+  },
+  {
+    id: 15,
+    question: "작업장 바닥에 기름이 떨어져 있습니다. 어떻게 해야 합니까?",
+    options: ["주변에 알리고 안전하게 청소합니다", "그냥 지나갑니다", "물을 더 붓습니다", "그 위에서 작업합니다"],
+    answer: 0,
+    explanation: "Tumpahan minyak harus dilaporkan dan dibersihkan dengan aman karena dapat menyebabkan terpeleset."
+  },
+  {
+    id: 16,
+    question: "한국에서는 식사할 때 어른이 먼저 수저를 든 후에 식사를 시작하는 것이 예의입니다. 무엇이 예의입니까?",
+    options: ["어른이 먼저 식사를 시작한 후 먹습니다", "먼저 음식을 많이 먹습니다", "식사 중에 큰 소리로 말합니다", "음식을 남기고 갑니다"],
+    answer: 0,
+    explanation: "Dalam budaya makan Korea, menunggu orang yang lebih tua mulai makan merupakan bentuk sopan santun."
+  },
+  {
+    id: 17,
+    question: "작업 중에 이상한 냄새가 나면 어떻게 해야 합니까?",
+    options: ["작업을 멈추고 관리자에게 알립니다", "냄새를 무시합니다", "창고에 혼자 들어갑니다", "계속 작업합니다"],
+    answer: 0,
+    explanation: "Jika muncul bau tidak biasa, hentikan pekerjaan dan laporkan kepada pengawas sesuai prosedur."
+  },
+  {
+    id: 18,
+    question: "이번 주 토요일에는 회사에서 안전 교육을 실시합니다. 언제 교육을 합니까?",
+    options: ["이번 주 토요일", "이번 주 월요일", "다음 주 금요일", "어제"],
+    answer: 0,
+    explanation: "이번 주 토요일 berarti hari Sabtu minggu ini."
+  },
+  {
+    id: 19,
+    question: "한국어를 잘 이해하지 못하면 어떻게 하는 것이 좋습니까?",
+    options: ["다시 설명해 달라고 부탁합니다", "모르는 척합니다", "그냥 대답합니다", "자리를 떠납니다"],
+    answer: 0,
+    explanation: "Jika tidak memahami bahasa Korea, mintalah orang lain menjelaskan kembali."
+  },
+  {
+    id: 20,
+    question: "퇴근하기 전에 기계의 전원을 확인하고 작업장을 정리해야 합니다. 언제 확인해야 합니까?",
+    options: ["퇴근하기 전", "출근하기 전날", "점심시간 후에만", "휴일에"],
+    answer: 0,
+    explanation: "Sebelum pulang kerja, periksa kondisi mesin dan rapikan tempat kerja."
+  }
+];
+
+const listeningPack6: Question[] = [
+  {
+    id: 1,
+    question: "남자는 작업을 시작하기 전에 무엇을 확인합니까?",
+    options: ["작업 지시서", "점심 메뉴", "버스 시간", "날씨"],
+    answer: 0,
+    explanation: "Pria memeriksa instruksi kerja sebelum mulai bekerja.",
+    audioText: "남자는 작업을 시작하기 전에 작업 지시서를 확인합니다."
+  },
+  {
+    id: 2,
+    question: "기계가 갑자기 멈추면 남자는 누구에게 보고해야 합니까?",
+    options: ["관리자", "친구", "손님", "운전기사"],
+    answer: 0,
+    explanation: "Jika mesin berhenti tiba-tiba, pria harus melapor kepada pengawas.",
+    audioText: "기계가 갑자기 멈추면 관리자에게 보고해야 합니다."
+  },
+  {
+    id: 3,
+    question: "여자는 언제 공장을 청소했습니까?",
+    options: ["어제", "오늘", "내일", "모레"],
+    answer: 0,
+    explanation: "Wanita membersihkan pabrik kemarin.",
+    audioText: "여자는 어제 동료와 함께 공장을 청소했습니다."
+  },
+  {
+    id: 4,
+    question: "작업 중에 휴대전화를 사용하면 왜 위험합니까?",
+    options: ["주의가 흐트러질 수 있어서", "전화 요금이 비싸서", "배터리가 없어서", "화면이 작아서"],
+    answer: 0,
+    explanation: "Penggunaan ponsel dapat mengalihkan perhatian saat bekerja.",
+    audioText: "작업 중에 휴대전화를 사용하면 주의가 흐트러질 수 있어서 위험합니다."
+  },
+  {
+    id: 5,
+    question: "남자는 작업복을 어떻게 입어야 합니까?",
+    options: ["단추를 잘 잠급니다", "소매를 늘어뜨립니다", "신발 끈을 풉니다", "보호 장비를 벗습니다"],
+    answer: 0,
+    explanation: "Pria harus mengenakan pakaian kerja dengan mengancingkannya secara benar.",
+    audioText: "남자는 작업복의 단추를 잘 잠가야 합니다."
+  },
+  {
+    id: 6,
+    question: "비가 많이 올 때 운전자는 어떻게 해야 합니까?",
+    options: ["속도를 줄입니다", "빨리 운전합니다", "급하게 방향을 바꿉니다", "앞차와 가까이 갑니다"],
+    answer: 0,
+    explanation: "Saat hujan deras, pengemudi harus mengurangi kecepatan.",
+    audioText: "비가 많이 올 때는 속도를 줄여서 운전해야 합니다."
+  },
+  {
+    id: 7,
+    question: "남자는 한국에 온 지 얼마나 되었습니까?",
+    options: ["6개월", "1년", "2개월", "3년"],
+    answer: 0,
+    explanation: "Pria sudah tinggal di Korea selama enam bulan.",
+    audioText: "남자는 한국에 온 지 6개월이 되었습니다."
+  },
+  {
+    id: 8,
+    question: "작업이 끝난 후에 도구를 어디에 놓아야 합니까?",
+    options: ["제자리", "바닥", "복도", "식당"],
+    answer: 0,
+    explanation: "Setelah bekerja, alat harus diletakkan kembali di tempatnya.",
+    audioText: "작업이 끝나면 사용한 도구를 제자리에 놓아야 합니다."
+  },
+  {
+    id: 9,
+    question: "여자는 왜 치과에 갑니까?",
+    options: ["이가 아파서", "배가 고파서", "잠을 못 자서", "목이 말라서"],
+    answer: 0,
+    explanation: "Wanita pergi ke dokter gigi karena sakit gigi.",
+    audioText: "여자는 어제부터 이가 아파서 치과에 갑니다."
+  },
+  {
+    id: 10,
+    question: "남자는 동료에게 무엇이라고 말합니까?",
+    options: ["제가 도와드릴까요?", "혼자 하세요", "빨리 가세요", "상자를 버리세요"],
+    answer: 0,
+    explanation: "Pria menawarkan bantuan kepada rekannya.",
+    audioText: "제가 도와드릴까요?"
+  },
+  {
+    id: 11,
+    question: "여자는 왜 평소보다 늦게 퇴근했습니까?",
+    options: ["일이 많아서", "휴가를 가서", "일이 없어서", "일찍 도착해서"],
+    answer: 0,
+    explanation: "Wanita pulang lebih lambat karena pekerjaannya banyak.",
+    audioText: "오늘은 평소보다 일이 많아서 늦게 퇴근했습니다."
+  },
+  {
+    id: 12,
+    question: "공장에서 화재가 발생하면 어떻게 해야 합니까?",
+    options: ["안전한 장소로 대피합니다", "계속 작업합니다", "물건을 정리합니다", "사진을 찍습니다"],
+    answer: 0,
+    explanation: "Jika terjadi kebakaran di pabrik, segera evakuasi ke tempat aman.",
+    audioText: "공장에서 화재가 발생하면 안전한 장소로 대피해야 합니다."
+  },
+  {
+    id: 13,
+    question: "남자는 한국 음식을 먹어 본 적이 있습니까?",
+    options: ["네, 있습니다", "아니요, 없습니다", "아직 모릅니다", "먹고 싶지 않습니다"],
+    answer: 0,
+    explanation: "Pria pernah mencoba makanan Korea.",
+    audioText: "남자는 한국 음식을 먹어 본 적이 있습니다."
+  },
+  {
+    id: 14,
+    question: "여자는 월급을 받은 후에 무엇을 했습니까?",
+    options: ["생활비와 저축할 돈을 나누었습니다", "돈을 모두 사용했습니다", "돈을 빌렸습니다", "월급을 받지 않았습니다"],
+    answer: 0,
+    explanation: "Wanita membagi gaji untuk biaya hidup dan tabungan.",
+    audioText: "여자는 월급을 받은 후에 생활비와 저축할 돈을 나누었습니다."
+  },
+  {
+    id: 15,
+    question: "작업장 바닥에 기름이 떨어져 있으면 어떻게 해야 합니까?",
+    options: ["주변에 알리고 안전하게 청소합니다", "그냥 지나갑니다", "물을 더 붓습니다", "계속 작업합니다"],
+    answer: 0,
+    explanation: "Tumpahan minyak harus dilaporkan dan dibersihkan dengan aman.",
+    audioText: "작업장 바닥에 기름이 떨어져 있으면 주변에 알리고 안전하게 청소해야 합니다."
+  },
+  {
+    id: 16,
+    question: "한국에서는 식사할 때 누가 먼저 수저를 듭니까?",
+    options: ["어른", "어린이", "손님만", "주방 직원"],
+    answer: 0,
+    explanation: "Dalam kebiasaan makan Korea, orang yang lebih tua biasanya mulai makan terlebih dahulu.",
+    audioText: "한국에서는 식사할 때 어른이 먼저 수저를 듭니다."
+  },
+  {
+    id: 17,
+    question: "작업 중에 이상한 냄새가 나면 어떻게 해야 합니까?",
+    options: ["작업을 멈추고 관리자에게 알립니다", "냄새를 무시합니다", "계속 작업합니다", "혼자 창고에 들어갑니다"],
+    answer: 0,
+    explanation: "Jika tercium bau tidak biasa, hentikan pekerjaan dan laporkan kepada pengawas.",
+    audioText: "작업 중에 이상한 냄새가 나면 작업을 멈추고 관리자에게 알려야 합니다."
+  },
+  {
+    id: 18,
+    question: "회사의 안전 교육은 언제 실시합니까?",
+    options: ["이번 주 토요일", "이번 주 월요일", "다음 주 금요일", "어제"],
+    answer: 0,
+    explanation: "Pelatihan keselamatan perusahaan dilaksanakan Sabtu minggu ini.",
+    audioText: "이번 주 토요일에는 회사에서 안전 교육을 실시합니다."
+  },
+  {
+    id: 19,
+    question: "한국어를 잘 이해하지 못하면 어떻게 하는 것이 좋습니까?",
+    options: ["다시 설명해 달라고 부탁합니다", "모르는 척합니다", "그냥 대답합니다", "자리를 떠납니다"],
+    answer: 0,
+    explanation: "Jika tidak memahami bahasa Korea, mintalah penjelasan ulang.",
+    audioText: "한국어를 잘 이해하지 못하면 다시 설명해 달라고 부탁하는 것이 좋습니다."
+  },
+  {
+    id: 20,
+    question: "남자는 퇴근하기 전에 무엇을 확인합니까?",
+    options: ["기계의 전원", "점심 메뉴", "버스 요금", "날씨"],
+    answer: 0,
+    explanation: "Pria memeriksa daya mesin sebelum pulang kerja.",
+    audioText: "남자는 퇴근하기 전에 기계의 전원을 확인합니다."
+  }
+];
+
 export const examPacks: ExamPack[] = levels.map((level, index) => {
   const readingStart = index * 20;
   const listeningStart = index * 20;
 
-  
+  const reading =
+    index === 1
+      ? readingPack2
+      : index === 2
+        ? readingPack3
+        : index === 3
+          ? readingPack4
+          : index === 4
+            ? readingPack5
+            : index === 5
+              ? readingPack6
+              : readingQuestions.map((q) => ({
+                  ...q,
+                  id: q.id + readingStart,
+                }));
 
-const reading =
-  index === 1
-    ? readingPack2
-    : index === 2
-      ? readingPack3
-      : index === 3
-        ? readingPack4
-        : index === 4
-          ? readingPack5
-          : readingQuestions.map((q) => ({
-              ...q,
-              id: q.id + readingStart,
-            }));
-
-const listening =
-  index === 1
-    ? listeningPack2
-    : index === 2
-      ? listeningPack3
-      : index === 3
-        ? listeningPack4
-        : index === 4
-          ? listeningPack5
-          : listeningQuestions.map((q) => ({
-              ...q,
-              id: q.id + listeningStart,
-            }));
-
-
+  const listening =
+    index === 1
+      ? listeningPack2
+      : index === 2
+        ? listeningPack3
+        : index === 3
+          ? listeningPack4
+          : index === 4
+            ? listeningPack5
+            : index === 5
+              ? listeningPack6
+              : listeningQuestions.map((q) => ({
+                  ...q,
+                  id: q.id + listeningStart,
+                }));
 
   return {
     id: index + 1,
