@@ -142,7 +142,7 @@ export default function Home() {
                 className="block border-b border-yellow-50 py-4 font-medium transition-colors hover:text-yellow-600"
               >
                 {item.title}
-              <Link> 
+              </Link>
             ))}
           </nav>
         )}
