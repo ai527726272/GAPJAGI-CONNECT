@@ -20,8 +20,7 @@ export type ExamPack = {
 const levels = [
   "Pemula", "Pemula", "Pemula", "Pemula", "Pemula",
   "Menengah", "Menengah", "Menengah", "Menengah", "Menengah",
-  "Lanjutan", "Lanjutan", "Lanjutan", "Lanjutan", "Lanjutan",
-  "Campuran", "Campuran", "Campuran", "Campuran", "Campuran",
+  "Sulit", "Sulit", "Sulit", "Sulit", "Sulit",
 ];
 
 const readingQuestions: Question[] = [
@@ -1248,11 +1247,318 @@ const listeningPack4: Question[] = [
   }
 ];
 
+const readingPack5: Question[] = [
+  {
+    id: 1,
+    question: "다음 중 우체국에서 하는 일은 무엇입니까?",
+    options: ["편지를 보냅니다", "음식을 만듭니다", "옷을 팝니다", "차를 수리합니다"],
+    answer: 0,
+    explanation: "우체국은 kantor pos. 편지를 보냅니다 berarti mengirim surat."
+  },
+  {
+    id: 2,
+    question: "저는 매일 아침 신문을 ______.",
+    options: ["읽습니다", "마십니다", "신습니다", "탑니다"],
+    answer: 0,
+    explanation: "읽습니다 berarti membaca. Surat kabar dibaca."
+  },
+  {
+    id: 3,
+    question: "다음 중 교통수단이 아닌 것은 무엇입니까?",
+    options: ["비행기", "기차", "자전거", "냉장고"],
+    answer: 3,
+    explanation: "냉장고 berarti kulkas, bukan alat transportasi."
+  },
+  {
+    id: 4,
+    question: "오늘은 비가 옵니다. 무엇을 준비해야 합니까?",
+    options: ["우산", "선글라스", "수영복", "모자"],
+    answer: 0,
+    explanation: "Saat hujan, kita menyiapkan 우산 (payung)."
+  },
+  {
+    id: 5,
+    question: "저는 시장에서 사과 세 개를 ______.",
+    options: ["샀습니다", "잤습니다", "걸었습니다", "열었습니다"],
+    answer: 0,
+    explanation: "샀습니다 berarti sudah membeli."
+  },
+  {
+    id: 6,
+    question: "다음 중 병원에서 만날 수 있는 사람은 누구입니까?",
+    options: ["의사", "요리사", "운전기사", "경찰관"],
+    answer: 0,
+    explanation: "의사 berarti dokter yang bekerja di rumah sakit."
+  },
+  {
+    id: 7,
+    question: "저는 한국어를 잘하고 싶어서 매일 ______.",
+    options: ["공부합니다", "요리합니다", "운전합니다", "청소합니다"],
+    answer: 0,
+    explanation: "공부합니다 berarti belajar."
+  },
+  {
+    id: 8,
+    question: "다음 중 과일은 무엇입니까?",
+    options: ["당근", "양파", "포도", "감자"],
+    answer: 2,
+    explanation: "포도 berarti anggur, termasuk buah-buahan."
+  },
+  {
+    id: 9,
+    question: "아버지는 회사에 ______ 갑니다.",
+    options: ["버스를 타고", "밥을 먹고", "책을 읽고", "잠을 자고"],
+    answer: 0,
+    explanation: "버스를 타고 berarti naik bus."
+  },
+  {
+    id: 10,
+    question: "도서관에서는 조용히 해야 합니다. 왜 그렇습니까?",
+    options: ["사람들이 공부하기 때문입니다", "음식을 만들기 때문입니다", "운동하기 때문입니다", "노래하기 때문입니다"],
+    answer: 0,
+    explanation: "Di perpustakaan orang belajar, sehingga harus tenang."
+  },
+  {
+    id: 11,
+    question: "저는 목이 아픕니다. 어디에 가야 합니까?",
+    options: ["병원", "시장", "공원", "은행"],
+    answer: 0,
+    explanation: "병원 berarti rumah sakit. Kita pergi ke rumah sakit saat sakit."
+  },
+  {
+    id: 12,
+    question: "다음 중 겨울에 입는 옷은 무엇입니까?",
+    options: ["두꺼운 외투", "반팔 티셔츠", "수영복", "반바지"],
+    answer: 0,
+    explanation: "두꺼운 외투 berarti mantel tebal untuk musim dingin."
+  },
+  {
+    id: 13,
+    question: "저는 친구에게 생일 선물을 ______.",
+    options: ["주었습니다", "받았습니다", "씻었습니다", "닫았습니다"],
+    answer: 0,
+    explanation: "주었습니다 berarti memberikan. Kalimatnya berarti saya memberi hadiah ulang tahun kepada teman."
+  },
+  {
+    id: 14,
+    question: "다음 중 주방에서 사용하는 물건은 무엇입니까?",
+    options: ["프라이팬", "베개", "구두", "가방"],
+    answer: 0,
+    explanation: "프라이팬 berarti wajan yang digunakan di dapur."
+  },
+  {
+    id: 15,
+    question: "수업이 끝난 후에 학생들은 집에 ______.",
+    options: ["돌아갑니다", "출근합니다", "수영합니다", "요리합니다"],
+    answer: 0,
+    explanation: "돌아갑니다 berarti pulang atau kembali."
+  },
+  {
+    id: 16,
+    question: "저는 주말에 가족과 함께 산에 ______.",
+    options: ["갑니다", "먹습니다", "마십니다", "입습니다"],
+    answer: 0,
+    explanation: "산에 갑니다 berarti pergi ke gunung."
+  },
+  {
+    id: 17,
+    question: "다음 중 시간을 확인할 때 사용하는 것은 무엇입니까?",
+    options: ["시계", "거울", "의자", "냄비"],
+    answer: 0,
+    explanation: "시계 berarti jam untuk melihat waktu."
+  },
+  {
+    id: 18,
+    question: "저는 손이 더러워서 비누로 손을 ______.",
+    options: ["씻습니다", "입습니다", "탑니다", "잡니다"],
+    answer: 0,
+    explanation: "씻습니다 berarti mencuci."
+  },
+  {
+    id: 19,
+    question: "회사에 늦을 것 같습니다. 누구에게 연락해야 합니까?",
+    options: ["상사", "손님", "학생", "친구의 동생"],
+    answer: 0,
+    explanation: "상사 berarti atasan. Jika terlambat ke perusahaan, hubungi atasan."
+  },
+  {
+    id: 20,
+    question: "작업이 끝났습니다. 이제 무엇을 해야 합니까?",
+    options: ["작업장을 정리합니다", "기계를 계속 켭니다", "쓰레기를 바닥에 둡니다", "안전모를 던집니다"],
+    answer: 0,
+    explanation: "Setelah pekerjaan selesai, area kerja harus dirapikan."
+  }
+];
+
+const listeningPack5: Question[] = [
+  {
+    id: 1,
+    question: "남자는 아침에 무엇을 합니까?",
+    options: ["신문을 읽습니다", "운동을 합니다", "청소를 합니다", "요리를 합니다"],
+    answer: 0,
+    explanation: "Pria membaca koran pada pagi hari.",
+    audioText: "남자는 아침에 신문을 읽습니다."
+  },
+  {
+    id: 2,
+    question: "여자는 어디에 갑니까?",
+    options: ["우체국", "병원", "학교", "은행"],
+    answer: 1,
+    explanation: "Wanita pergi ke rumah sakit.",
+    audioText: "여자는 병원에 갑니다."
+  },
+  {
+    id: 3,
+    question: "남자는 무엇을 타고 회사에 갑니까?",
+    options: ["버스", "택시", "자전거", "기차"],
+    answer: 2,
+    explanation: "Pria pergi ke perusahaan dengan sepeda.",
+    audioText: "남자는 자전거를 타고 회사에 갑니다."
+  },
+  {
+    id: 4,
+    question: "오늘 날씨가 어떻습니까?",
+    options: ["비가 옵니다", "눈이 옵니다", "덥습니다", "춥습니다"],
+    answer: 0,
+    explanation: "Hari ini hujan.",
+    audioText: "오늘은 비가 옵니다."
+  },
+  {
+    id: 5,
+    question: "여자는 시장에서 무엇을 삽니까?",
+    options: ["사과", "우유", "빵", "고기"],
+    answer: 0,
+    explanation: "Wanita membeli apel di pasar.",
+    audioText: "여자는 시장에서 사과를 삽니다."
+  },
+  {
+    id: 6,
+    question: "남자의 직업은 무엇입니까?",
+    options: ["의사", "요리사", "경찰관", "운전기사"],
+    answer: 1,
+    explanation: "Pria bekerja sebagai koki.",
+    audioText: "남자는 요리사입니다."
+  },
+  {
+    id: 7,
+    question: "여자는 무엇을 공부합니까?",
+    options: ["한국어", "영어", "수학", "역사"],
+    answer: 0,
+    explanation: "Wanita belajar bahasa Korea.",
+    audioText: "여자는 한국어를 공부합니다."
+  },
+  {
+    id: 8,
+    question: "남자는 어떤 과일을 좋아합니까?",
+    options: ["포도", "바나나", "수박", "딸기"],
+    answer: 3,
+    explanation: "Pria menyukai stroberi.",
+    audioText: "남자는 딸기를 좋아합니다."
+  },
+  {
+    id: 9,
+    question: "여자는 어디에서 책을 읽습니까?",
+    options: ["도서관", "식당", "공원", "시장"],
+    answer: 0,
+    explanation: "Wanita membaca buku di perpustakaan.",
+    audioText: "여자는 도서관에서 책을 읽습니다."
+  },
+  {
+    id: 10,
+    question: "남자는 무엇을 마십니까?",
+    options: ["물", "커피", "우유", "주스"],
+    answer: 1,
+    explanation: "Pria minum kopi.",
+    audioText: "남자는 커피를 마십니다."
+  },
+  {
+    id: 11,
+    question: "여자는 왜 병원에 갑니까?",
+    options: ["배가 아파서", "배가 고파서", "졸려서", "목이 말라서"],
+    answer: 0,
+    explanation: "Wanita pergi ke rumah sakit karena sakit perut.",
+    audioText: "여자는 배가 아파서 병원에 갑니다."
+  },
+  {
+    id: 12,
+    question: "남자는 겨울에 무엇을 입습니까?",
+    options: ["두꺼운 외투", "반팔 옷", "수영복", "반바지"],
+    answer: 0,
+    explanation: "Pria memakai mantel tebal saat musim dingin.",
+    audioText: "남자는 겨울에 두꺼운 외투를 입습니다."
+  },
+  {
+    id: 13,
+    question: "여자는 친구에게 무엇을 줍니까?",
+    options: ["생일 선물", "책", "꽃", "우산"],
+    answer: 0,
+    explanation: "Wanita memberikan hadiah ulang tahun kepada temannya.",
+    audioText: "여자는 친구에게 생일 선물을 줍니다."
+  },
+  {
+    id: 14,
+    question: "남자는 주방에서 무엇을 사용합니까?",
+    options: ["프라이팬", "베개", "가방", "거울"],
+    answer: 0,
+    explanation: "Pria menggunakan wajan di dapur.",
+    audioText: "남자는 주방에서 프라이팬을 사용합니다."
+  },
+  {
+    id: 15,
+    question: "수업은 몇 시에 끝납니까?",
+    options: ["오후 세 시", "오후 두 시", "오전 열 시", "오후 다섯 시"],
+    answer: 0,
+    explanation: "Pelajaran selesai pukul tiga sore.",
+    audioText: "수업은 오후 세 시에 끝납니다."
+  },
+  {
+    id: 16,
+    question: "여자는 주말에 누구와 산에 갑니까?",
+    options: ["가족", "친구", "선생님", "동료"],
+    answer: 0,
+    explanation: "Wanita pergi ke gunung bersama keluarga.",
+    audioText: "여자는 주말에 가족과 함께 산에 갑니다."
+  },
+  {
+    id: 17,
+    question: "남자는 무엇으로 시간을 확인합니까?",
+    options: ["시계", "휴대전화", "컴퓨터", "텔레비전"],
+    answer: 0,
+    explanation: "Pria melihat waktu menggunakan jam.",
+    audioText: "남자는 시계로 시간을 확인합니다."
+  },
+  {
+    id: 18,
+    question: "여자는 언제 손을 씻습니까?",
+    options: ["식사하기 전에", "잠을 잔 후에", "운동하기 전에", "집에 가기 전에"],
+    answer: 0,
+    explanation: "Wanita mencuci tangan sebelum makan.",
+    audioText: "여자는 식사하기 전에 손을 씻습니다."
+  },
+  {
+    id: 19,
+    question: "남자는 왜 상사에게 연락합니까?",
+    options: ["회사에 늦어서", "일찍 도착해서", "점심을 먹어서", "퇴근해서"],
+    answer: 0,
+    explanation: "Pria menghubungi atasan karena akan terlambat ke perusahaan.",
+    audioText: "남자는 회사에 늦을 것 같아서 상사에게 연락합니다."
+  },
+  {
+    id: 20,
+    question: "작업이 끝난 후에 무엇을 합니까?",
+    options: ["작업장을 정리합니다", "기계를 켭니다", "음식을 만듭니다", "운동을 합니다"],
+    answer: 0,
+    explanation: "Setelah pekerjaan selesai, area kerja dirapikan.",
+    audioText: "작업이 끝난 후에 작업장을 정리합니다."
+  }
+];
+
 export const examPacks: ExamPack[] = levels.map((level, index) => {
   const readingStart = index * 20;
   const listeningStart = index * 20;
 
   
+
 const reading =
   index === 1
     ? readingPack2
@@ -1260,10 +1566,12 @@ const reading =
       ? readingPack3
       : index === 3
         ? readingPack4
-        : readingQuestions.map((q) => ({
-            ...q,
-            id: q.id + readingStart,
-          }));
+        : index === 4
+          ? readingPack5
+          : readingQuestions.map((q) => ({
+              ...q,
+              id: q.id + readingStart,
+            }));
 
 const listening =
   index === 1
@@ -1272,10 +1580,13 @@ const listening =
       ? listeningPack3
       : index === 3
         ? listeningPack4
-        : listeningQuestions.map((q) => ({
-            ...q,
-            id: q.id + listeningStart,
-          }));
+        : index === 4
+          ? listeningPack5
+          : listeningQuestions.map((q) => ({
+              ...q,
+              id: q.id + listeningStart,
+            }));
+
 
 
   return {
