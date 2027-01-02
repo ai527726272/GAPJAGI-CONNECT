@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import MusicPlayer from "./MusicPlayer";
 
 export const metadata: Metadata = {
   title: "GAPJAGI CONNECT",
@@ -15,8 +16,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
-      <body>{children}</body>
+      <body>
+        {children}
+        <MusicPlayer />
+      </body>
     </html>
   );
 }
-
