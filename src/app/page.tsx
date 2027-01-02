@@ -1,8 +1,8 @@
 
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-
 const menus = [
   {
     number: "01",
@@ -113,13 +113,13 @@ export default function Home() {
 
           <nav className="hidden gap-7 text-sm font-medium md:flex">
             {menus.map((item) => (
-              <a
-                key={item.number}
-                href={item.href}
-                className="transition-colors hover:text-yellow-600"
-              >
-                {item.title}
-              </a>
+              <Link
+  key={item.number}
+  href={item.href}
+  className="transition-colors hover:text-yellow-600"
+>
+  {item.title}
+</Link>
             ))}
           </nav>
 
@@ -135,14 +135,14 @@ export default function Home() {
         {menuOpen && (
           <nav className="animate-fade-in border-t border-yellow-100 bg-white px-6 py-5 md:hidden">
             {menus.map((item) => (
-              <a
+              <Link> 
                 key={item.number}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className="block border-b border-yellow-50 py-4 font-medium transition-colors hover:text-yellow-600"
               >
                 {item.title}
-              </a>
+              <Link> 
             ))}
           </nav>
         )}
@@ -202,7 +202,7 @@ export default function Home() {
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {menus.map((menu, index) => (
-            <a
+             <Link
               key={menu.number}
               href={menu.href}
               style={{ animationDelay: `${index * 120}ms` }}
