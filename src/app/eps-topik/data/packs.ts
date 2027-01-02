@@ -636,28 +636,342 @@ const listeningPack2: Question[] = [
   }
 ];
 
+const readingPack3: Question[] = [
+  {
+    id: 1,
+    question: "저는 매일 아침에 세수를 하고 이를 닦습니다. 아침에 무엇을 합니까?",
+    options: ["세수하고 이를 닦습니다", "잠을 잡니다", "저녁을 먹습니다", "운동화를 삽니다"],
+    answer: 0,
+    explanation: "세수하다 berarti mencuci muka dan 이를 닦다 berarti menggosok gigi."
+  },
+  {
+    id: 2,
+    question: "민수 씨는 한국어 수업이 오전 9시에 시작해서 11시에 끝납니다. 수업은 몇 시간입니까?",
+    options: ["한 시간", "두 시간", "세 시간", "네 시간"],
+    answer: 1,
+    explanation: "오전 9시부터 11시까지는 dua jam."
+  },
+  {
+    id: 3,
+    question: "가방 안에 책 두 권과 연필 세 자루가 있습니다. 연필은 몇 자루입니까?",
+    options: ["한 자루", "두 자루", "세 자루", "네 자루"],
+    answer: 2,
+    explanation: "세 자루 berarti tiga batang."
+  },
+  {
+    id: 4,
+    question: "저는 목이 말라서 물을 마셨습니다. 왜 물을 마셨습니까?",
+    options: ["배가 고파서", "목이 말라서", "졸려서", "추워서"],
+    answer: 1,
+    explanation: "목이 마르다 berarti haus."
+  },
+  {
+    id: 5,
+    question: "이 신발은 5만 원입니다. 신발은 얼마입니까?",
+    options: ["천 원", "만 원", "삼만 원", "오만 원"],
+    answer: 3,
+    explanation: "5만 원 berarti 50.000 won."
+  },
+  {
+    id: 6,
+    question: "저는 주말에 가족과 공원에 갑니다. 누구와 공원에 갑니까?",
+    options: ["친구", "가족", "선생님", "동료"],
+    answer: 1,
+    explanation: "가족과 berarti bersama keluarga."
+  },
+  {
+    id: 7,
+    question: "오늘은 날씨가 흐리고 바람이 많이 붑니다. 날씨가 어떻습니까?",
+    options: ["맑습니다", "흐리고 바람이 붑니다", "눈이 옵니다", "덥습니다"],
+    answer: 1,
+    explanation: "흐리다 berarti mendung dan 바람이 불다 berarti angin bertiup."
+  },
+  {
+    id: 8,
+    question: "수업 시간에는 휴대전화를 끄세요. 무엇을 해야 합니까?",
+    options: ["전화를 합니다", "휴대전화를 끕니다", "음악을 듣습니다", "사진을 찍습니다"],
+    answer: 1,
+    explanation: "끄세요 berarti matikanlah."
+  },
+  {
+    id: 9,
+    question: "저는 아침을 먹은 후에 회사에 갑니다. 언제 회사에 갑니까?",
+    options: ["아침을 먹기 전", "아침을 먹은 후", "저녁을 먹은 후", "밤에"],
+    answer: 1,
+    explanation: "먹은 후에 berarti setelah makan."
+  },
+  {
+    id: 10,
+    question: "우체국에서 편지를 보냅니다. 어디에서 편지를 보냅니까?",
+    options: ["은행", "우체국", "병원", "도서관"],
+    answer: 1,
+    explanation: "우체국 berarti kantor pos."
+  },
+  {
+    id: 11,
+    question: "저는 한국 친구에게 생일 선물을 받았습니다. 무엇을 받았습니까?",
+    options: ["선물", "편지", "음식", "책"],
+    answer: 0,
+    explanation: "선물을 받다 berarti menerima hadiah."
+  },
+  {
+    id: 12,
+    question: "공장에 들어가기 전에 출입증을 보여 주세요. 무엇을 보여 줘야 합니까?",
+    options: ["여권", "출입증", "교통카드", "학생증"],
+    answer: 1,
+    explanation: "출입증 berarti kartu akses."
+  },
+  {
+    id: 13,
+    question: "이 방은 깨끗하고 넓습니다. 방이 어떻습니까?",
+    options: ["좁고 더럽습니다", "깨끗하고 넓습니다", "어둡습니다", "시끄럽습니다"],
+    answer: 1,
+    explanation: "깨끗하다 berarti bersih dan 넓다 berarti luas."
+  },
+  {
+    id: 14,
+    question: "저는 어제 시장에서 채소를 샀습니다. 언제 채소를 샀습니까?",
+    options: ["오늘", "내일", "어제", "모레"],
+    answer: 2,
+    explanation: "어제 berarti kemarin."
+  },
+  {
+    id: 15,
+    question: "버스가 곧 도착합니다. 버스를 타려면 어디에서 기다려야 합니까?",
+    options: ["버스 정류장", "식당", "약국", "은행"],
+    answer: 0,
+    explanation: "버스 정류장 berarti halte bus."
+  },
+  {
+    id: 16,
+    question: "작업을 시작하기 전에 작업복을 입고 안전화를 신습니다. 무엇을 신습니까?",
+    options: ["모자", "안전화", "장갑", "안경"],
+    answer: 1,
+    explanation: "안전화 berarti sepatu keselamatan."
+  },
+  {
+    id: 17,
+    question: "점심시간은 12시부터 1시까지입니다. 점심시간은 몇 시에 끝납니까?",
+    options: ["12시", "12시 30분", "1시", "2시"],
+    answer: 2,
+    explanation: "1시에 끝납니다 berarti selesai pukul 1."
+  },
+  {
+    id: 18,
+    question: "한국에서는 식사할 때 어른이 먼저 수저를 든 후에 식사를 시작합니다. 무엇을 기다려야 합니까?",
+    options: ["친구가 갈 때", "어른이 먼저 수저를 들 때", "음식이 식을 때", "문이 열릴 때"],
+    answer: 1,
+    explanation: "어른이 먼저 수저를 들다 berarti orang yang lebih tua mengambil alat makan terlebih dahulu."
+  },
+  {
+    id: 19,
+    question: "기계가 고장 나면 관리자에게 알려야 합니다. 기계가 고장 나면 누구에게 알려야 합니까?",
+    options: ["친구", "관리자", "손님", "학생"],
+    answer: 1,
+    explanation: "관리자 berarti pengelola atau penanggung jawab."
+  },
+  {
+    id: 20,
+    question: "작업장 바닥에 물이 있으면 미끄러질 수 있습니다. 무엇을 조심해야 합니까?",
+    options: ["미끄러짐", "배고픔", "졸음", "추위"],
+    answer: 0,
+    explanation: "미끄러지다 berarti terpeleset."
+  }
+];
+
+const listeningPack3: Question[] = [
+  {
+    id: 1,
+    question: "무엇을 합니까?",
+    audioText: "저는 아침에 일어나서 세수를 합니다.",
+    options: ["세수를 합니다", "밥을 먹습니다", "운동을 합니다", "청소를 합니다"],
+    answer: 0,
+    explanation: "세수를 합니다 berarti mencuci muka."
+  },
+  {
+    id: 2,
+    question: "수업은 몇 시에 끝납니까?",
+    audioText: "한국어 수업은 오전 아홉 시에 시작해서 열한 시에 끝납니다.",
+    options: ["9시", "10시", "11시", "12시"],
+    answer: 2,
+    explanation: "열한 시 berarti pukul 11."
+  },
+  {
+    id: 3,
+    question: "연필은 몇 자루 있습니까?",
+    audioText: "가방 안에 연필이 세 자루 있습니다.",
+    options: ["한 자루", "두 자루", "세 자루", "네 자루"],
+    answer: 2,
+    explanation: "세 자루 berarti tiga batang pensil."
+  },
+  {
+    id: 4,
+    question: "왜 물을 마십니까?",
+    audioText: "목이 말라서 물을 마십니다.",
+    options: ["배가 고파서", "목이 말라서", "추워서", "졸려서"],
+    answer: 1,
+    explanation: "목이 말라서 berarti karena haus."
+  },
+  {
+    id: 5,
+    question: "신발은 얼마입니까?",
+    audioText: "이 신발은 오만 원입니다.",
+    options: ["천 원", "만 원", "삼만 원", "오만 원"],
+    answer: 3,
+    explanation: "오만 원 berarti 50.000 won."
+  },
+  {
+    id: 6,
+    question: "누구와 공원에 갑니까?",
+    audioText: "이번 주말에는 가족과 함께 공원에 갑니다.",
+    options: ["친구", "가족", "선생님", "동료"],
+    answer: 1,
+    explanation: "가족과 함께 berarti bersama keluarga."
+  },
+  {
+    id: 7,
+    question: "날씨가 어떻습니까?",
+    audioText: "오늘은 하늘이 흐리고 바람이 많이 붑니다.",
+    options: ["맑습니다", "흐리고 바람이 붑니다", "눈이 옵니다", "덥습니다"],
+    answer: 1,
+    explanation: "흐리고 바람이 붑니다 berarti mendung dan berangin."
+  },
+  {
+    id: 8,
+    question: "무엇을 꺼야 합니까?",
+    audioText: "수업이 시작되기 전에 휴대전화를 끄세요.",
+    options: ["텔레비전", "휴대전화", "컴퓨터", "전등"],
+    answer: 1,
+    explanation: "휴대전화를 끄세요 berarti matikan telepon genggam."
+  },
+  {
+    id: 9,
+    question: "언제 회사에 갑니까?",
+    audioText: "저는 아침을 먹은 후에 회사에 갑니다.",
+    options: ["아침을 먹기 전", "아침을 먹은 후", "저녁을 먹은 후", "밤에"],
+    answer: 1,
+    explanation: "아침을 먹은 후 berarti setelah sarapan."
+  },
+  {
+    id: 10,
+    question: "어디에서 편지를 보냅니까?",
+    audioText: "저는 우체국에서 친구에게 편지를 보냅니다.",
+    options: ["은행", "우체국", "병원", "도서관"],
+    answer: 1,
+    explanation: "우체국에서 berarti di kantor pos."
+  },
+  {
+    id: 11,
+    question: "무엇을 받았습니까?",
+    audioText: "생일에 친구에게 선물을 받았습니다.",
+    options: ["선물", "편지", "음식", "책"],
+    answer: 0,
+    explanation: "선물을 받았습니다 berarti menerima hadiah."
+  },
+  {
+    id: 12,
+    question: "무엇을 보여 줘야 합니까?",
+    audioText: "공장에 들어가기 전에 출입증을 보여 주세요.",
+    options: ["여권", "출입증", "교통카드", "학생증"],
+    answer: 1,
+    explanation: "출입증 berarti kartu akses."
+  },
+  {
+    id: 13,
+    question: "방이 어떻습니까?",
+    audioText: "우리 방은 아주 깨끗하고 넓습니다.",
+    options: ["좁고 더럽습니다", "깨끗하고 넓습니다", "어둡습니다", "시끄럽습니다"],
+    answer: 1,
+    explanation: "깨끗하고 넓습니다 berarti bersih dan luas."
+  },
+  {
+    id: 14,
+    question: "언제 채소를 샀습니까?",
+    audioText: "어제 시장에서 신선한 채소를 샀습니다.",
+    options: ["오늘", "내일", "어제", "모레"],
+    answer: 2,
+    explanation: "어제 berarti kemarin."
+  },
+  {
+    id: 15,
+    question: "어디에서 버스를 기다립니까?",
+    audioText: "저는 버스 정류장에서 버스를 기다립니다.",
+    options: ["버스 정류장", "식당", "약국", "은행"],
+    answer: 0,
+    explanation: "버스 정류장에서 berarti di halte bus."
+  },
+  {
+    id: 16,
+    question: "무엇을 신습니까?",
+    audioText: "작업을 시작하기 전에 안전화를 신으세요.",
+    options: ["모자", "안전화", "장갑", "안경"],
+    answer: 1,
+    explanation: "안전화를 신으세요 berarti pakailah sepatu keselamatan."
+  },
+  {
+    id: 17,
+    question: "점심시간은 몇 시에 끝납니까?",
+    audioText: "점심시간은 열두 시부터 한 시까지입니다.",
+    options: ["12시", "12시 30분", "1시", "2시"],
+    answer: 2,
+    explanation: "한 시까지 berarti sampai pukul 1."
+  },
+  {
+    id: 18,
+    question: "무엇을 기다려야 합니까?",
+    audioText: "식사할 때는 어른이 먼저 수저를 든 후에 식사를 시작하세요.",
+    options: ["친구가 갈 때", "어른이 먼저 수저를 들 때", "음식이 식을 때", "문이 열릴 때"],
+    answer: 1,
+    explanation: "어른이 먼저 수저를 들다 berarti orang yang lebih tua mengambil alat makan terlebih dahulu."
+  },
+  {
+    id: 19,
+    question: "기계가 고장 나면 누구에게 알려야 합니까?",
+    audioText: "기계가 고장 나면 관리자에게 바로 알려 주세요.",
+    options: ["친구", "관리자", "손님", "학생"],
+    answer: 1,
+    explanation: "관리자에게 알려 주세요 berarti beri tahu pengelola atau penanggung jawab."
+  },
+  {
+    id: 20,
+    question: "무엇을 조심해야 합니까?",
+    audioText: "작업장 바닥에 물이 있으면 미끄러질 수 있으니 조심하세요.",
+    options: ["미끄러짐", "배고픔", "졸음", "추위"],
+    answer: 0,
+    explanation: "미끄러지다 berarti terpeleset."
+  }
+];
+
 export const examPacks: ExamPack[] = levels.map((level, index) => {
   const readingStart = index * 20;
   const listeningStart = index * 20;
+
+  const reading =
+    index === 1
+      ? readingPack2
+      : index === 2
+        ? readingPack3
+        : readingQuestions.map((q) => ({
+            ...q,
+            id: q.id + readingStart,
+          }));
+
+  const listening =
+    index === 1
+      ? listeningPack2
+      : index === 2
+        ? listeningPack3
+        : listeningQuestions.map((q) => ({
+            ...q,
+            id: q.id + listeningStart,
+          }));
 
   return {
     id: index + 1,
     title: `Paket ${String(index + 1).padStart(2, "0")}`,
     level,
     description: `Latihan EPS-TOPIK tingkat ${level.toLowerCase()}.`,
-
-    reading: index === 1
-  ? readingPack2
-  : readingQuestions.map((q) => ({
-      ...q,
-      id: q.id + readingStart,
-    })),
-
-listening: index === 1
-  ? listeningPack2
-  : listeningQuestions.map((q) => ({
-      ...q,
-      id: q.id + listeningStart,
-    })),
+    reading,
+    listening,
   };
 });
