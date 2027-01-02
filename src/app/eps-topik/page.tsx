@@ -117,6 +117,27 @@ export default function EpsTopikPage() {
   }, [results]);
 
   useEffect(() => {
+    const isPracticing =
+      (view === "simulation" && !finished) ||
+      ((view === "reading" || view === "listening") &&
+        !practiceFinished);
+
+    window.dispatchEvent(
+      new CustomEvent("gapjagi:practice-mode", {
+        detail: { active: isPracticing },
+      })
+    );
+
+    return () => {
+      window.dispatchEvent(
+        new CustomEvent("gapjagi:practice-mode", {
+          detail: { active: false },
+        })
+      );
+    };
+  }, [view, finished, practiceFinished]);
+
+  useEffect(() => {
     if (view !== "simulation" || finished) return;
 
     const timer = setInterval(() => {
