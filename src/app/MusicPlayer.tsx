@@ -13,6 +13,8 @@ export default function MusicPlayer() {
     if (!audio) return;
 
     function handlePractice(event: Event) {
+      if (!audio) return;
+
       const customEvent = event as CustomEvent<{ active: boolean }>;
       const active = customEvent.detail.active;
 
@@ -25,7 +27,8 @@ export default function MusicPlayer() {
       } else if (shouldResume.current) {
         shouldResume.current = false;
 
-        audio.play()
+        audio
+          .play()
           .then(() => setIsPlaying(true))
           .catch(() => setIsPlaying(false));
       }
